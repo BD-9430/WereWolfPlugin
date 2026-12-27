@@ -3,7 +3,6 @@ package fr.ph1lou.werewolfplugin.commands.admin.ingame;
 import fr.ph1lou.werewolfapi.annotations.AdminCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.ICommand;
-import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
@@ -25,7 +24,6 @@ import java.util.UUID;
 
 @AdminCommand(key = "werewolf.commands.admin.fixlake.command",
         descriptionKey = "werewolf.commands.admin.fixlake.description",
-        statesGame = StateGame.LOBBY,
         argNumbers = {0, 1},
         moderatorAccess = true)
 public class CommandFixLake implements ICommand {

@@ -7,7 +7,11 @@ load: STARTUP
 commands:
   lg:
     description: player commands
+    aliases:
+      - ww
   h:
     description: admin commands
+    aliases:
+      - a
 
 

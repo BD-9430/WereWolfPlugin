@@ -261,7 +261,7 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
                 game.translate(
                         Prefix.YELLOW, "werewolf.roles.infect_father_of_the_wolves.infection_message",
                         Formatter.player(playerWW.getName())),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.infect_father_of_the_wolves.command"),
                         playerWW.getUUID()),
                 ClickEvent.Action.RUN_COMMAND

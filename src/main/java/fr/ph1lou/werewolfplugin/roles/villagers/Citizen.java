@@ -199,7 +199,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
     private TextComponent buildSeeVoteMessage() {
         TextComponent seeVote = VersionUtils.getVersionUtils().createClickableText(
                 game.translate("werewolf.roles.citizen.click"),
-                String.format("/ww %s", game.translate("werewolf.roles.citizen.command_1")),
+                String.format("/lg %s", game.translate("werewolf.roles.citizen.command_1")),
                 ClickEvent.Action.RUN_COMMAND,
                 game.translate("werewolf.roles.citizen.see"));
         TextComponent see = new TextComponent(game.translate(Prefix.YELLOW, "werewolf.roles.citizen.see_vote_message",

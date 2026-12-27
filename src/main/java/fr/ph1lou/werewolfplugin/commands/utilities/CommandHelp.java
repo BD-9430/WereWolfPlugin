@@ -27,9 +27,9 @@ public class CommandHelp implements ICommand {
             if (!command.getMetaDatas().descriptionKey().isEmpty()) {
 
                 TextComponent textComponent = VersionUtils.getVersionUtils().createClickableText(
-                        String.format("/ww §b%s ",
+                        String.format("/lg §b%s ",
                                 game.translate(command.getMetaDatas().key())),
-                        String.format("/ww %s ",
+                        String.format("/lg %s ",
                                 game.translate(command.getMetaDatas().key())),
                         ClickEvent.Action.SUGGEST_COMMAND,
                         game.translate(command.getMetaDatas().descriptionKey())

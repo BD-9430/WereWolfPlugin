@@ -133,7 +133,7 @@ public class AdvancedRolesGUI implements InventoryProvider {
         }
         TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_role.valid",
                         Formatter.role(game.translate(register.key()))),
-                String.format("/a %s %s",
+                String.format("/h %s %s",
                         game.translate("werewolf.commands.admin.loot_role.command"), this.register.key()),
                 ClickEvent.Action.RUN_COMMAND
         );

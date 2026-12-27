@@ -2,10 +2,21 @@ package fr.ph1lou.werewolfplugin;
 
 import com.pieterdebot.biomemapping.Biome;
 import com.pieterdebot.biomemapping.BiomeMappingAPI;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import org.bukkit.Bukkit;
 
 public class Replacer {
     public static void replaceBiomes() {
-        BiomeMappingAPI biome = new BiomeMappingAPI();
+        if (BukkitUtils.loadServerVersion() >= 21) {
+            return;
+        }
+        BiomeMappingAPI biome;
+        try {
+            biome = new BiomeMappingAPI();
+        } catch (Exception | LinkageError e) {
+            Bukkit.getLogger().warning("[WereWolfPlugin] BiomeMapping skipped: " + e.getMessage());
+            return;
+        }
         replaceBiome(biome, Biome.BEACH, Biome.FOREST);
         replaceBiome(biome, Biome.WOODED_HILLS, Biome.PLAINS);
         replaceBiome(biome, Biome.BAMBOO_JUNGLE, Biome.FOREST);

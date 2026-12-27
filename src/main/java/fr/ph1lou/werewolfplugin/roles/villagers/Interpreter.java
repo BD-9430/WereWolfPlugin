@@ -261,7 +261,7 @@ public class Interpreter extends RoleImpl implements IPower {
         return VersionUtils.getVersionUtils().createClickableText(
                 this.game.translate(Prefix.GREEN, "werewolf.roles.interpreter.click",
                 Formatter.role(game.translate(roleKey))),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         this.game.translate("werewolf.roles.interpreter.command"), roleKey),
                 ClickEvent.Action.RUN_COMMAND,
                 this.game.translate(roleKey)

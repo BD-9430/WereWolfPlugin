@@ -118,7 +118,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPo
         TextComponent grimeMessage = VersionUtils.getVersionUtils().createClickableText(
                 game.translate(Prefix.YELLOW, "werewolf.roles.grimy_werewolf.grime_message",
                         Formatter.player(victim.getName())),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.grimy_werewolf.command"),
                         victim.getUUID()),
                 ClickEvent.Action.RUN_COMMAND);

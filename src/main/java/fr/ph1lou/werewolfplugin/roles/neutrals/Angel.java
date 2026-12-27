@@ -237,7 +237,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         TextComponent guardian = VersionUtils.getVersionUtils().createClickableText(
                 ChatColor.AQUA + game.translate(RoleBase.GUARDIAN_ANGEL),
-                String.format("/ww %s",
+                String.format("/lg %s",
                         game.translate("werewolf.roles.angel.command_1")),
                 ClickEvent.Action.RUN_COMMAND,
                 game.translate(
@@ -247,7 +247,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         TextComponent fallen = VersionUtils.getVersionUtils().createClickableText(
                 ChatColor.AQUA + game.translate(RoleBase.FALLEN_ANGEL),
-                String.format("/ww %s",
+                String.format("/lg %s",
                         game.translate("werewolf.roles.angel.command_2")),
                 ClickEvent.Action.RUN_COMMAND,
                 game.translate("werewolf.roles.angel.fallen_choice")

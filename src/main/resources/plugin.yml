@@ -5,9 +5,9 @@ author: Ph1Lou
 main: fr.ph1lou.werewolfplugin.Main
 load: STARTUP
 commands:
-  ww:
+  lg:
     description: player commands
-  a:
+  h:
     description: admin commands
 
 

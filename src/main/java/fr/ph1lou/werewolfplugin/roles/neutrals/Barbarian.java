@@ -98,7 +98,7 @@ public class Barbarian extends RoleNeutral implements IPower, IAffectedPlayers {
                 game.translate(
                         Prefix.YELLOW, "werewolf.roles.barbarian.click_message",
                         Formatter.player(event.getPlayerWW().getName())),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.barbarian.command"),
                         event.getPlayerWW().getUUID()),
                 ClickEvent.Action.RUN_COMMAND

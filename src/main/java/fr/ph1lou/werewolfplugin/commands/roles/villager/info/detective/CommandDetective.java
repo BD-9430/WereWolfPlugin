@@ -82,7 +82,7 @@ public class CommandDetective implements IParameterizedCommandRole {
             TextComponent msg = VersionUtils.getVersionUtils().createClickableText(
                     game.translate(Prefix.YELLOW, "werewolf.roles.detective.guess_available",
                             Formatter.format("&command&", game.translate("werewolf.roles.detective.command_guess"))),
-                    "/ww " + game.translate("werewolf.roles.detective.command_guess") + " ",
+                    "/lg " + game.translate("werewolf.roles.detective.command_guess") + " ",
                     ClickEvent.Action.SUGGEST_COMMAND);
             playerWW.sendMessage(msg);
 

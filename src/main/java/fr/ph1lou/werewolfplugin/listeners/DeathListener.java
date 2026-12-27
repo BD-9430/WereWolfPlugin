@@ -24,6 +24,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
@@ -304,12 +305,14 @@ public class DeathListener implements Listener {
 
             if (game.isState(StateGame.LOBBY)) {
                 BukkitUtils.scheduleSyncDelayedTask(game, () ->
-                                event.getPlayer().addPotionEffect(new PotionEffect(
+                                VersionUtils.getVersionUtils().addPotionEffect(
+                                        event.getPlayer(),
                                         UniversalPotionEffectType.SATURATION.getPotionEffectType(),
                                         Integer.MAX_VALUE,
                                         0,
                                         false,
-                                        false)),
+                                        false,
+                                        false),
                         20L);
             } else if (game.isState(StateGame.START) ||
                     game.isState(StateGame.TRANSPORTATION) ||

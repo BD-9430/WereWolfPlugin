@@ -613,13 +613,14 @@ public class PlayerWW implements IPlayerWW {
                     if (duration < 1000000000) {
                         duration -= (this.game.getTimer() - potionModifier.getTimer()) * 20;
                     }
-                    player.addPotionEffect(
-                            new PotionEffect(
-                                    potionModifier.getPotionEffectType().getPotionEffectType(),
-                                    duration,
-                                    potionModifier.getAmplifier(),
-                                    false,
-                                    false));
+                    VersionUtils.getVersionUtils().addPotionEffect(
+                            player,
+                            potionModifier.getPotionEffectType().getPotionEffectType(),
+                            duration,
+                            potionModifier.getAmplifier(),
+                            false,
+                            false,
+                            false);
                 });
     }
 

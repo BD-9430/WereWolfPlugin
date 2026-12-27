@@ -74,8 +74,8 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
             this.registerManager = new Register(this); //to do before all things who need register
             this.statisticsEvents = new StatisticsEvents(this);
             BukkitUtils.registerListener(this.statisticsEvents);
-            Objects.requireNonNull(getCommand("a")).setExecutor(new Admin(this));
-            Objects.requireNonNull(getCommand("ww")).setExecutor(new Command(this));
+            Objects.requireNonNull(getCommand("h")).setExecutor(new Admin(this));
+            Objects.requireNonNull(getCommand("lg")).setExecutor(new Command(this));
             GameManager.createGame(this, wereWolfAPI -> this.currentGame = wereWolfAPI);
             MapManager mapManager = (MapManager) currentGame.getMapManager();
             mapManager.init(); //first game only

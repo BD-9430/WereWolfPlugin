@@ -20,6 +20,7 @@ import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.WorldCreator;
 import org.bukkit.WorldType;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
@@ -27,6 +28,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Random;
+import java.util.Set;
 
 
 public class MapManager implements IMapManager {
@@ -75,13 +80,57 @@ public class MapManager implements IMapManager {
     }
 
 
+    private static final int CENTER_DARK_FOREST_RADIUS = 320;
+    private static final int CENTER_DARK_FOREST_MIN_Y = 48;
+    private static final int MAX_CENTER_ATTEMPTS = 20;
+    private static final int MAX_HEIGHT_ABOVE_SEA = 20;
+    private static final int MIN_SUITABLE_POINTS = 17;
+    private static final int[][] CENTER_CHECK_POINTS = {
+            {0, 0},
+            {64, 0}, {-64, 0}, {0, 64}, {0, -64},
+            {64, 64}, {-64, 64}, {64, -64}, {-64, -64},
+            {128, 0}, {-128, 0}, {0, 128}, {0, -128},
+            {128, 128}, {-128, 128}, {128, -128}, {-128, -128},
+            {192, 0}, {-192, 0}, {0, 192}, {0, -192}
+    };
+
     public void createMap(boolean roofed) {
         Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.commands.admin.preview.create"));
-        WorldCreator wc = new WorldCreator("werewolf_map");
-        wc.environment(World.Environment.NORMAL);
-        wc.type(WorldType.NORMAL);
-        this.world = wc.createWorld();
-        setWorld(roofed);
+        boolean useBiomeProvider = roofed && isBiomeProviderAvailable();
+        Random random = new Random();
+        World created = null;
+
+        int maxAttempts = useBiomeProvider ? MAX_CENTER_ATTEMPTS : 1;
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            WorldCreator wc = new WorldCreator("werewolf_map");
+            wc.environment(World.Environment.NORMAL);
+            wc.type(WorldType.NORMAL);
+            if (useBiomeProvider) {
+                long seed = random.nextLong();
+                wc.seed(seed);
+                CenterDarkForestBiomeProvider.attach(wc, seed, CENTER_DARK_FOREST_RADIUS, CENTER_DARK_FOREST_MIN_Y);
+            }
+            created = wc.createWorld();
+            if (created == null) {
+                continue;
+            }
+            if (!useBiomeProvider || isCenterSuitable(created) || attempt == maxAttempts) {
+                break;
+            }
+            File worldFolder = created.getWorldFolder();
+            Bukkit.getLogger().info("[WereWolfPlugin] Center unsuitable (liquid or too high), regenerating map (attempt " + attempt + "/" + maxAttempts + ")");
+            if (!Bukkit.unloadWorld(created, false)) {
+                break;
+            }
+            try {
+                FileUtils.deleteDirectory(worldFolder);
+            } catch (IOException e) {
+                break;
+            }
+        }
+
+        this.world = created;
+        setWorld(roofed, useBiomeProvider);
     }
 
     @Override
@@ -216,6 +265,10 @@ public class MapManager implements IMapManager {
     }
 
     public void setWorld(boolean roofed) {
+        setWorld(roofed, false);
+    }
+
+    private void setWorld(boolean roofed, boolean usedBiomeProvider) {
 
         Main main = JavaPlugin.getPlugin(Main.class);
 
@@ -232,15 +285,93 @@ public class MapManager implements IMapManager {
         world.save();
 
         world.getWorldBorder().reset();
+        world.getWorldBorder().setCenter(0, 0);
 
-        if (roofed) {
+        if (roofed && !usedBiomeProvider) {
             VersionUtils.getVersionUtils().findBiome(world)
                     .thenAccept(location -> Bukkit.getScheduler()
                             .scheduleSyncDelayedTask(main, () -> this
                                     .generatePlatform(world, location.getBlockX(), location.getBlockZ())));
         } else {
-            this.generatePlatform(world, world.getSpawnLocation().getBlockX(), world.getSpawnLocation().getBlockZ());
+            this.generatePlatform(world, 0, 0);
         }
+    }
+
+    private static boolean isBiomeProviderAvailable() {
+        try {
+            Class.forName("org.bukkit.generator.BiomeProvider");
+            return CenterDarkForestBiomeProvider.isAvailable();
+        } catch (ClassNotFoundException | LinkageError ignored) {
+            return false;
+        }
+    }
+
+    private static boolean isCenterSuitable(World targetWorld) {
+        Set<Material> wetMaterials = new HashSet<>();
+        for (String name : Arrays.asList("KELP", "KELP_PLANT", "SEAGRASS", "TALL_SEAGRASS",
+                "BUBBLE_COLUMN", "ICE", "PACKED_ICE", "BLUE_ICE", "FROSTED_ICE", "LILY_PAD", "WATER_LILY")) {
+            Material m = Material.matchMaterial(name);
+            if (m != null) {
+                wetMaterials.add(m);
+            }
+        }
+
+        int seaLevel = targetWorld.getSeaLevel();
+        int minY = seaLevel - 1;
+        int maxY = seaLevel + MAX_HEIGHT_ABOVE_SEA;
+        int suitableCount = 0;
+
+        for (int i = 0; i < CENTER_CHECK_POINTS.length; i++) {
+            int x = CENTER_CHECK_POINTS[i][0];
+            int z = CENTER_CHECK_POINTS[i][1];
+            int groundY = findGroundY(targetWorld, x, z, wetMaterials);
+            if (groundY < minY || groundY > maxY) {
+                if (i == 0) {
+                    return false;
+                }
+                continue;
+            }
+            suitableCount++;
+        }
+        return suitableCount >= MIN_SUITABLE_POINTS;
+    }
+
+    private static int findGroundY(World targetWorld, int x, int z, Set<Material> wetMaterials) {
+        int startY = Math.min(targetWorld.getMaxHeight() - 1,
+                Math.max(targetWorld.getSeaLevel() + 2, targetWorld.getHighestBlockYAt(x, z) + 1));
+        for (int y = startY; y >= 1; y--) {
+            Block block = targetWorld.getBlockAt(x, y, z);
+            Material mat = block.getType();
+            if (isAirOrCanopy(mat)) {
+                continue;
+            }
+            if (block.isLiquid() || wetMaterials.contains(mat)) {
+                return -1;
+            }
+            return y;
+        }
+        return -1;
+    }
+
+    private static boolean isAirOrCanopy(Material mat) {
+        String name = mat.name();
+        if (name.equals("AIR") || name.equals("CAVE_AIR") || name.equals("VOID_AIR")
+                || name.equals("SNOW") || name.equals("VINE")
+                || name.equals("SHORT_GRASS") || name.equals("TALL_GRASS") || name.equals("LONG_GRASS")
+                || name.equals("FERN") || name.equals("LARGE_FERN") || name.equals("DEAD_BUSH")
+                || name.equals("DANDELION") || name.equals("POPPY") || name.equals("YELLOW_FLOWER")
+                || name.equals("RED_ROSE") || name.equals("DOUBLE_PLANT") || name.equals("ROSE_BUSH")
+                || name.equals("PEONY") || name.equals("LILAC") || name.equals("SUNFLOWER")
+                || name.equals("RED_MUSHROOM") || name.equals("BROWN_MUSHROOM")
+                || name.equals("SWEET_BERRY_BUSH") || name.equals("SUGAR_CANE")
+                || name.equals("LEAF_LITTER") || name.equals("WILDFLOWERS") || name.equals("BUSH")
+                || name.equals("FIREFLY_BUSH") || name.equals("SHORT_DRY_GRASS") || name.equals("TALL_DRY_GRASS")) {
+            return true;
+        }
+        return name.endsWith("_LEAVES") || name.equals("LEAVES") || name.equals("LEAVES_2")
+                || name.endsWith("_LOG") || name.equals("LOG") || name.equals("LOG_2") || name.endsWith("_WOOD")
+                || name.equals("MUSHROOM_STEM") || name.equals("RED_MUSHROOM_BLOCK") || name.equals("BROWN_MUSHROOM_BLOCK")
+                || name.equals("HUGE_MUSHROOM_1") || name.equals("HUGE_MUSHROOM_2");
     }
 
     @Override

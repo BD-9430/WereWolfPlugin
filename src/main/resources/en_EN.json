@@ -47,7 +47,7 @@
         "display": "Lovers",
         "color": "§d",
         "random": " Random",
-        "description": "§6WEREWOLF §7➽§d You madly fall in love with §b&player&§d.\n§dIf they die, you will kill yourself in despair.\n§dYou can send heart points to your soul mate with §b/ww donate §d[% of life to send] [optional:player who will receive the hearts]",
+        "description": "§6WEREWOLF §7➽§d You madly fall in love with §b&player&§d.\n§dIf they die, you will kill yourself in despair.\n§dYou can send heart points to your soul mate with §b/lg donate §d[% of life to send] [optional:player who will receive the hearts]",
         "not_in_pairs": "You are not in love",
         "lover_death": "§d&player& by love, joins them in their grave",
         "not_enough_players": "there are not enough people to form a couple",
@@ -130,7 +130,7 @@
         "display": "Amnesiac Werewolf",
         "description": "You win with the §cWerewolves§f. At night, you gain §bStrength I§f (whose percentage depends on your §bHonor§f).\nYou do not appear in the Werewolves' list until a random time between §b&number& and &number1& minutes§f. Your own list initially contains only your name; each Werewolf you approach within §b&number2& blocks§f is added to it.\nIf you kill a player, you gain §bSpeed I§f and §b2❤ Absorption§f for 1 minute.",
         "power": "You are a hidden Werewolf: you don't appear in the Werewolves' list before &number&-&number1& min, and your list of known Werewolves builds up by proximity (&number2& blocks).",
-        "command": "§b/ww hurler§f to howl once per game.",
+        "command": "§b/lg hurler§f to howl once per game.",
         "howl_command": "hurler",
         "howl_warn": "A §cWerewolf§f howls nearby...",
         "howl_perform": "You howled. §b&number&§f Werewolf(ves) nearby.",
@@ -145,9 +145,9 @@
       },
       "werewolf": {
         "display": "Werewolf",
-        "go_to_the_werewolf_camp": "You are now a member of the §4Werewolves §b/ww ww",
-        "new_werewolf": "A new player joined the pack §b/ww ww",
-        "see_others": "You now know the Werewolves §b/ww ww",
+        "go_to_the_werewolf_camp": "You are now a member of the §4Werewolves §b/lg ww",
+        "new_werewolf": "A new player joined the pack §b/lg ww",
+        "see_others": "You now know the Werewolves §b/lg ww",
         "not_werewolf": "You are not a Werewolf",
         "list_not_revealed": "The Werewolves' list has not been revealed yet",
         "werewolf_list": "Werewolves' list : §b&list&",
@@ -164,9 +164,9 @@
       },
       "wild_child": {
         "display": "Wild Child",
-        "model_none": "§cNone§f select a model §b/ww choisir",
-        "description": "At the start of the game, you choose a model via §b/ww choisir§r [Player]. As long as your model is alive, you win with the Village. If they die, you transform and win with the Werewolves. After transformation, you gain an advantage based on your late model's Honor: if their Honor is >0, you know the distance of each howl; if ≤0, the number of Werewolves around the howler.",
-        "design_model": "You have to choose a model §b/ww choisir§r. You have §b&timer&",
+        "model_none": "§cNone§f select a model §b/lg choisir",
+        "description": "At the start of the game, you choose a model via §b/lg choisir§r [Player]. As long as your model is alive, you win with the Village. If they die, you transform and win with the Werewolves. After transformation, you gain an advantage based on your late model's Honor: if their Honor is >0, you know the distance of each howl; if ≤0, the number of Werewolves around the howler.",
+        "design_model": "You have to choose a model §b/lg choisir§r. You have §b&timer&",
         "reveal_model": "Your model is §b&player&",
         "model_death": "§cDead§f",
         "model": "§bModel§f : &player&\n",
@@ -204,7 +204,7 @@
         "display": "Wolf Dog",
         "command": "change",
         "description": "§aVillager§f form : The Werewolves see you as a werewolf in their list. However, you do not know the werewolves. Be careful, the information roles will see you as a werewolf. You can read and send messages in the werewolf chat. You have force at night.",
-        "transform": "You may change into your werewolf form through §b/ww change§f (cannot be reversed), you have §b&timer&",
+        "transform": "You may change into your werewolf form through §b/lg change§f (cannot be reversed), you have §b&timer&",
         "time_over": "You can no longer choose your form. As such, you will stay as a Villager",
         "perform": "You chose the Werewolf form",
         "aura": "Wolf Dog Dog Form: Aura §2Luminous§f, Wolf Form: Aura §cObscure§f",
@@ -255,9 +255,9 @@
       },
       "troublemaker": {
         "display": "Troublemaker",
-        "description": "You win either with the Village or alone (decided when your role is announced). Once per game, before the werewolf list is revealed, you may swap the roles of 2 players with §b/ww switch [Player1] [Player2]§f. Once per game you may scatter all other players with §b/ww tpall§f; otherwise they are scattered upon your death.",
+        "description": "You win either with the Village or alone (decided when your role is announced). Once per game, before the werewolf list is revealed, you may swap the roles of 2 players with §b/lg switch [Player1] [Player2]§f. Once per game you may scatter all other players with §b/lg tpall§f; otherwise they are scattered upon your death.",
         "chat": "You can send messages in the werewolf chat. However, you cannot see it's content",
-        "power_solo": "§cSolo mode§f: you know the 2 swapped roles, you may teleport a player with §b/ww tp [Player]§f (once) and gain §b+1 Sharpness§f on your sword.",
+        "power_solo": "§cSolo mode§f: you know the 2 swapped roles, you may teleport a player with §b/lg tp [Player]§f (once) and gain §b+1 Sharpness§f on your sword.",
         "solo": "Your win condition was drawn: you are §csolitary§f, you must win alone!",
         "village": "Your win condition was drawn: you win with the §aVillage§f.",
         "already_used": "You have already used this power.",
@@ -281,7 +281,7 @@
       },
       "citizen": {
         "display": "Citizen",
-        "description": "You win with the Village. Urn vote: you can cancel a vote office's votes via §b/ww annuler§r (1x/session, must be near an urn). At the end, if you voted, you get the non-blank vote count and the list of voted players. Open vote: §b&number&§f times per game, you can view everyone's votes 30s before the result. You can redirect the vote to a player via §b/ww detourner§r [Name] (1x/game, 30s before result).",
+        "description": "You win with the Village. Urn vote: you can cancel a vote office's votes via §b/lg annuler§r (1x/session, must be near an urn). At the end, if you voted, you get the non-blank vote count and the list of voted players. Open vote: §b&number&§f times per game, you can view everyone's votes 30s before the result. You can redirect the vote to a player via §b/lg detourner§r [Name] (1x/game, 30s before result).",
         "description_extra": "When the composition is hidden, you receive each morning a list of 3 roles: 1 present in the game and 2 absent.\nIf the Rumors event is active, you see the author of each rumor.",
         "see_vote_message": "You may look at the ballots §b&number&§r more time(s). ",
         "click": "§bClick here ",
@@ -292,7 +292,7 @@
         "command_1": "depouiller_citizen",
         "detourner_command": "detourner",
         "annuler_command": "annuler",
-        "redirect_window": "You can redirect the vote with §b/ww detourner§r [Name]",
+        "redirect_window": "You can redirect the vote with §b/lg detourner§r [Name]",
         "redirect_set": "The vote will be redirected to §b&player&§f at the result",
         "redirect_perform": "The vote has been redirected to §b&player&§f",
         "redirect_not_now": "You can only redirect the vote in the 30 seconds before the result",
@@ -354,7 +354,7 @@
         "protege": "Ward : §b&player&\n",
         "wait": "You will know your ward in §b&player&§f",
         "effect": "15 hearts as long as your ward is alive, 12 if he's dead",
-        "show_command": "You may, thrice during the game, give your ward a Regeneration effect for 20 seconds §b/ww regen",
+        "show_command": "You may, thrice during the game, give your ward a Regeneration effect for 20 seconds §b/lg regen",
         "description": "You have to protect a randomly picked ward and win with him. If he were to die, you §lwin as part of the village.",
         "description_patch": "You have to protect a randomly picked ward and win with him. If he were to die, you §lhave to win alone.",
         "protege_death": "Your protégé died, you lose 3 hearts and you now have to win with the Village",
@@ -376,10 +376,10 @@
       },
       "rival": {
         "display": "Rival",
-        "item": "A compass (action bar) pointing to the Cupid, then to the Lovers after /ww deviner.",
-        "description": "You must kill at least one of the two Lovers. If you succeed, choose a permanent bonus with §b/ww bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I). The surviving Lover must then win alone.\nIf the Lovers die without you killing one, you lose §c&number&❤ permanent§f but regain §b&number1&❤ every &timer&§f.\nYou have a compass to the Cupid (if any), then to the Lovers after guessing the couple.",
+        "item": "A compass (action bar) pointing to the Cupid, then to the Lovers after /lg deviner.",
+        "description": "You must kill at least one of the two Lovers. If you succeed, choose a permanent bonus with §b/lg bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I). The surviving Lover must then win alone.\nIf the Lovers die without you killing one, you lose §c&number&❤ permanent§f but regain §b&number1&❤ every &timer&§f.\nYou have a compass to the Cupid (if any), then to the Lovers after guessing the couple.",
         "power": "Kill a Lover → bonus. Otherwise −5❤ (regen 1❤/5min). Commands: analyser (3 players/15min), deviner (the couple/30min), isoler (cuts a Lover's life-gifts 3min), bonus.",
-        "commands": "§b/ww analyser [P1] [P2] [P3]§f (15min) — §b/ww deviner [P1] [P2]§f (30min) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
+        "commands": "§b/lg analyser [P1] [P2] [P3]§f (15min) — §b/lg deviner [P1] [P2]§f (30min) — §b/lg isoler§f — §b/lg bonus <1-4>§f.",
         "lover": "The lovers you are associated with are a §b&role1&§f and a §b&role2&§f.",
         "error": "No lovers have been found for your role (Rival)",
         "analyser_command": "analyser",
@@ -392,14 +392,14 @@
         "already_guessed": "You have already guessed the couple.",
         "deviner_success": "You guessed the couple! You take §b30% less damage§f from each Lover and your compass now points to them.",
         "deviner_fail": "Wrong answer. Try again later.",
-        "isolate_need_guess": "You must first guess the couple with §b/ww deviner§f.",
+        "isolate_need_guess": "You must first guess the couple with §b/lg deviner§f.",
         "isolate_no_target": "No Lover within §b15 blocks§f.",
         "isolate_perform": "You isolate §b&player&§f: they can no longer send or receive life for §b3 minutes§f.",
         "bonus_need_kill": "You must first kill a Lover to choose a bonus.",
         "bonus_already": "You have already chosen your bonus.",
         "bonus_invalid": "Invalid choice. Use a number between 1 and 4.",
         "bonus_perform": "You chose bonus §b&number&§f.",
-        "kill_success": "You killed a Lover! Choose your bonus with §b/ww bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I).",
+        "kill_success": "You killed a Lover! Choose your bonus with §b/lg bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I).",
         "survivor_alone": "Your Lover was killed by the Rival. Your couple is broken, you must now win alone.",
         "penalty": "The couple died without you: you lose §c5❤ permanent§f but regain §b1❤ every 5 minutes§f.",
         "lover_arrow": "Lover",
@@ -427,8 +427,8 @@
       "fox": {
         "display": "Fox",
         "effect": "Speed at night",
-        "description": "You have Speed at night. You can sniff 3 players in the game (only at night, once per night max) via §b/ww sniff§f [Player]. You must stay within §b&number&§f blocks of the target for §b&timer&§f. After sniffing §b&number1&§f player(s), you will know the number of Werewolves among the sniffed players.",
-        "smell_message": "You may sniff a player §b/ww sniff§. If you are already sniffing someone, he will be replaced by the new target and progression will be reset to 0. You have §b&number&§r sniffs remaining",
+        "description": "You have Speed at night. You can sniff 3 players in the game (only at night, once per night max) via §b/lg sniff§f [Player]. You must stay within §b&number&§f blocks of the target for §b&timer&§f. After sniffing §b&number1&§f player(s), you will know the number of Werewolves among the sniffed players.",
+        "smell_message": "You may sniff a player §b/lg sniff§. If you are already sniffing someone, he will be replaced by the new target and progression will be reset to 0. You have §b&number&§r sniffs remaining",
         "smell_beginning": "You started smelling §b&player&",
         "smell_perform": "You sniffed §b&player&§f.",
         "result": "Among the sniffed players, §b&number&§f are Werewolves",
@@ -506,9 +506,9 @@
       },
       "counterfeiter_werewolf": {
         "display": "Counterfeiter Werewolf",
-        "description": "§fYou win with the §cWerewolves§f. At night, you gain §bStrength I§f (whose percentage depends on your §bHonor§f). If you kill a player, you gain §bSpeed I§f and §b2❤ Absorption§f for 1 minute.\nOnce per episode, you may give a §bfacade role§f to a player of your choice (except yourself) via §b/ww fausser [Name]§f. The facade role depends on the target's camp and changes their aura:\n§b•§f Werewolf target: villager or solitary facade role, §aLight§f aura.\n§b•§f Villager/solitary target: Werewolf or solitary facade role, §8Dark§f aura.\nThe facade lasts until the end of the episode. If a falsified player dies during this time, the §bfacade role§f is shown in the death message, but you lose §c2❤ permanent§f.",
-        "power": "You may howl once per game with §b/ww hurler§f.",
-        "commands": "§b/ww fausser [Name]§f to falsify a role — §b/ww hurler§f to howl (1x).",
+        "description": "§fYou win with the §cWerewolves§f. At night, you gain §bStrength I§f (whose percentage depends on your §bHonor§f). If you kill a player, you gain §bSpeed I§f and §b2❤ Absorption§f for 1 minute.\nOnce per episode, you may give a §bfacade role§f to a player of your choice (except yourself) via §b/lg fausser [Name]§f. The facade role depends on the target's camp and changes their aura:\n§b•§f Werewolf target: villager or solitary facade role, §aLight§f aura.\n§b•§f Villager/solitary target: Werewolf or solitary facade role, §8Dark§f aura.\nThe facade lasts until the end of the episode. If a falsified player dies during this time, the §bfacade role§f is shown in the death message, but you lose §c2❤ permanent§f.",
+        "power": "You may howl once per game with §b/lg hurler§f.",
+        "commands": "§b/lg fausser [Name]§f to falsify a role — §b/lg hurler§f to howl (1x).",
         "aura": "The §cCounterfeiter Werewolf§f has an initial §7Neutral§f aura.",
         "falsify_command": "fausser",
         "howl_command": "hurler",
@@ -525,9 +525,9 @@
       },
       "vaudouiste": {
         "display": "Voodoo Priest",
-        "description": "§fYou win with the §aVillage§f. You may create a §bvoodoo doll§f of a player you have been within §b&range& blocks§f of for §b&proximity& seconds§f (cumulative), via §b/ww vaudou [Name]§f. §b&max_dolls& dolls max§f at once.\nDolls last §b&duration&§f. During that time, you receive a message whenever the targeted player takes damage (PvP or PvE).\nWhen a player whose doll you created dies, you may §csacrifice &sacrifice&❤ permanent§f with §b/ww sacrifier§f to learn their killer's role.",
-        "power": "Voodoo dolls: §b/ww vaudou [Name]§f (&max_dolls& max, &duration&). Sacrifice: §b/ww sacrifier§f (-&sacrifice&❤ → killer's role).",
-        "commands": "§b/ww vaudou [Name]§f to create a doll — §b/ww sacrifier§f to reveal the killer.",
+        "description": "§fYou win with the §aVillage§f. You may create a §bvoodoo doll§f of a player you have been within §b&range& blocks§f of for §b&proximity& seconds§f (cumulative), via §b/lg vaudou [Name]§f. §b&max_dolls& dolls max§f at once.\nDolls last §b&duration&§f. During that time, you receive a message whenever the targeted player takes damage (PvP or PvE).\nWhen a player whose doll you created dies, you may §csacrifice &sacrifice&❤ permanent§f with §b/lg sacrifier§f to learn their killer's role.",
+        "power": "Voodoo dolls: §b/lg vaudou [Name]§f (&max_dolls& max, &duration&). Sacrifice: §b/lg sacrifier§f (-&sacrifice&❤ → killer's role).",
+        "commands": "§b/lg vaudou [Name]§f to create a doll — §b/lg sacrifier§f to reveal the killer.",
         "vaudou_command": "vaudou",
         "sacrifice_command": "sacrifier",
         "perform": "You created a voodoo doll of §b&player&§f.",
@@ -536,7 +536,7 @@
         "too_many_dolls": "You already reached the maximum of §b&number&§f dolls.",
         "doll_expired": "Your doll of §b&player&§f has expired.",
         "doll_damaged": "Your doll §b&player&§f took §c&number&❤§f damage.",
-        "doll_dead": "Your doll §b&player&§f died. Use §b/ww sacrifier§f to lose &sacrifice&❤ and learn the killer's role.",
+        "doll_dead": "Your doll §b&player&§f died. Use §b/lg sacrifier§f to lose &sacrifice&❤ and learn the killer's role.",
         "doll_dead_no_killer": "Your doll §b&player&§f died, but no killer was identified.",
         "sacrifice_reveal": "You sacrifice §c&number&❤§f: §b&player&§f was killed by §b&killer&§f (§c&role&§f).",
         "no_pending_sacrifice": "No dead doll awaiting sacrifice.",
@@ -554,7 +554,7 @@
       "thief": {
         "display": "Thief",
         "thief": " §fyou have §fstolen a §b&role&§f",
-        "details": "To see the details of your role §b/ww role",
+        "details": "To see the details of your role §b/lg role",
         "description": "You obtain the role of the first person you kill and will have to win with its team.",
         "effect": "Resistance until your first kill",
         "realized_theft": "You are now §b&role&",
@@ -568,8 +568,8 @@
       },
       "detective": {
         "display": "Detective",
-        "description": "Once per episode (from episode &number&), you can investigate two previously met players via §b/ww inspect§r. You receive a §bblue§r or §eyellow§r code: one means both players are in the same camp, the other that they are not. This meaning is fixed for the whole game but unknown. From episode &number2&, after each investigation, you may try to guess its meaning via §b/ww guess§r. Correct: you keep your power. Wrong: you lose it. You may choose to never guess.",
-        "inspection_message": "Investigate two met players §b/ww inspect§r you have §b&timer&",
+        "description": "Once per episode (from episode &number&), you can investigate two previously met players via §b/lg inspect§r. You receive a §bblue§r or §eyellow§r code: one means both players are in the same camp, the other that they are not. This meaning is fixed for the whole game but unknown. From episode &number2&, after each investigation, you may try to guess its meaning via §b/lg guess§r. Correct: you keep your power. Wrong: you lose it. You may choose to never guess.",
+        "inspection_message": "Investigate two met players §b/lg inspect§r you have §b&timer&",
         "code": "You receive the code: &code&",
         "color_bleu": "§bBlue§r",
         "color_jaune": "§eYellow§r",
@@ -579,7 +579,7 @@
         "not_met": "At least one of these players has not been met yet",
         "command": "inspect",
         "command_guess": "guess",
-        "guess_available": "You may try to guess the meaning of the code with §b/ww &command&§r",
+        "guess_available": "You may try to guess the meaning of the code with §b/lg &command&§r",
         "guess_correct": "You guessed correctly! The &code& code does mean both players are in the same camp. You keep your power.",
         "guess_wrong": "You were wrong. The &code& code does not mean both players are in the same camp. You lose the use of your power.",
         "guess_unavailable": "You cannot guess right now",
@@ -601,7 +601,7 @@
         "items": "Two splash potions of healing",
         "power_available": "You may §astill§f use your power",
         "power_not_available": "You have §calready§f used your power",
-        "description": "You corrupt players within §b&distance& blocks§f (100% in §b&number&s§f alone, faster with nearby Werewolves). Once per game, you may infect a corrupted player killed by a Werewolf via a clickable message (5 sec). They resurrect with their powers and join the Werewolves. You may howl once per game via §b/ww hurler§r.",
+        "description": "You corrupt players within §b&distance& blocks§f (100% in §b&number&s§f alone, faster with nearby Werewolves). Once per game, you may infect a corrupted player killed by a Werewolf via a clickable message (5 sec). They resurrect with their powers and join the Werewolves. You may howl once per game via §b/lg hurler§r.",
         "infection_message": "§b&player&§r is dead, to infect §6Click here §r(You have §b7sec§r)",
         "infection_perform": "You infected §b&player&",
         "player_cannot_be_infected": "The player can't (anymore) be infected",
@@ -619,8 +619,8 @@
         "items": "4 blocks of Obsidian and 4Libraries",
         "effect": "Night Vision",
         "disable": "You have spied on a Villager yesterday. Your power will be available again tomorrow",
-        "description": "Once per episode, you may use §b/ww see§r [Player] to obtain two roles: the player's role as well as another role present in the composition. You get at least 1 village role each time.",
-        "see_camp_message": "Discover a player's roles §b/ww see§r you have §b&timer&",
+        "description": "Once per episode, you may use §b/lg see§r [Player] to obtain two roles: the player's role as well as another role present in the composition. You get at least 1 village role each time.",
+        "see_camp_message": "Discover a player's roles §b/lg see§r you have §b&timer&",
         "see_perform": "You obtain two roles: §b&role1&§f or §b&role2&§f",
         "not_enough_life": "You don't have enough life to spy on someone",
         "see_villager": "You just spied on a villager and thus lose 3 hearts and cannot use your power the next time",
@@ -640,7 +640,7 @@
         "message_no_info": "You get no information about §b&player&§r",
         "not_enough_life": "You don't have enough life to spy on someone",
         "werewolf_death": "A Werewolf you discovered died. You get 1 heart back",
-        "perform": "Spy on a player who is at less than §b&number&§r blocks of you with §b/ww consulter§r you have §b&timer&",
+        "perform": "Spy on a player who is at less than §b&number&§r blocks of you with §b/lg consulter§r you have §b&timer&",
         "distance": "You have to be at less than 10 blocs of the player",
         "configurations": {
           "distance": "Priestess action range §b&number&"
@@ -652,7 +652,7 @@
         "description": "Once per day, you may know the current aura of a player of your choice.",
         "effect": "Night Vision",
         "command": "oracle",
-        "perform": "Discover the current aura of a player with §b/ww oracle§r you have §b&timer&",
+        "perform": "Discover the current aura of a player with §b/lg oracle§r you have §b&timer&",
         "message": "The aura of §b&player&§r is &aura&",
         "light": "§aLight",
         "neutral": "§7Neutral",
@@ -664,8 +664,8 @@
       "protector": {
         "display": "Protector",
         "items": "Three splash potions of healing",
-        "description": "Once per episode, you may protect a player until the end of the current episode via §b/ww protect§r [Player]. The protected player gains Resistance I as well as a 50% fall damage reduction. The protected player is not informed of this protection.",
-        "protection_message": "Protect a player for the day §b/ww protect§r you have §b&timer&",
+        "description": "Once per episode, you may protect a player until the end of the current episode via §b/lg protect§r [Player]. The protected player gains Resistance I as well as a 50% fall damage reduction. The protected player is not informed of this protection.",
+        "protection_message": "Protect a player for the day §b/lg protect§r you have §b&timer&",
         "protection_perform": "You just protected §b&player&",
         "get_protection": "The Protector is protecting today, you now have Resistance and NoFall",
         "no_longer_protected": "You aren't protected anymore",
@@ -677,13 +677,13 @@
       },
       "guard": {
         "display": "Guard",
-        "description": "You can protect each player once per game for 10 minutes via §b/ww garder§r [Player]. You cannot protect yourself. If the protected player is killed by a Werewolf, they will resurrect. However, you will lose your power and gain Resistance for 20 minutes. Your aura becomes Dark if you save a player.",
+        "description": "You can protect each player once per game for 10 minutes via §b/lg garder§r [Player]. You cannot protect yourself. If the protected player is killed by a Werewolf, they will resurrect. However, you will lose your power and gain Resistance for 20 minutes. Your aura becomes Dark if you save a player.",
         "command": "garder",
         "perform": "You just protected §b&player&",
         "protected": "The guard just protected you, if you get killed by a §aWolf Garou§f you will resurrect",
         "protect": "The guard is protecting you. As such, you come back to life",
         "resurrection": "The person you protected just resurrected. You no longer have powers, but you get Resistance for 20 minutes and your aura becomes Dark",
-        "message": "Protect a player §b/ww garder§r you have §b&timer&",
+        "message": "Protect a player §b/lg garder§r you have §b&timer&",
         "aura": "Being protected by the §bGuard§f grants a §bBright§f aura"
       },
       "bear_trainer": {
@@ -720,10 +720,10 @@
       "cupid": {
         "display": "Cupid",
         "lover": "§bLovers§f : &lovers&\n",
-        "none": "§cNone§f, to make two people fall in love §b/ww lovers",
+        "none": "§cNone§f, to make two people fall in love §b/lg lovers",
         "items": "A Power II, Punch I Book, 64 arrows, 3 strings",
         "description": "You have to win with your lovers. If the were to die, you win as a villager.",
-        "lover_designation_message": "You have to designate two Lovers, §b/ww lovers§r, you have §b&timer&",
+        "lover_designation_message": "You have to designate two Lovers, §b/lg lovers§r, you have §b&timer&",
         "designation_perform": "Your chosen lovers are §b&player1&§r and §b&player2&",
         "command": "lovers",
         "wait": "Lovers announcement in §b&timer&",
@@ -799,7 +799,7 @@
       "librarian": {
         "display": "Librarian",
         "items": "4 Libraries",
-        "description": "§b&number&§f time during the game, you may ask a player to write you a book through §b/ww book§f. When you die, all books you received are published",
+        "description": "§b&number&§f time during the game, you may ask a player to write you a book through §b/lg book§f. When you die, all books you received are published",
         "perform": "You just sent a book to §b&player&",
         "message": "The §bLibrarian§r wishes for you to write him a book. Click here",
         "contribute": "You just wrote a book",
@@ -816,7 +816,7 @@
         "masks": "Used Mask(s) : §b&mask&",
         "none": "None",
         "description": "You have three masks, one of Strength, one of Resistance, and one of Speed. Every morning, you may chose to put on (or not) a mask for the day. Each mask can be used only once.",
-        "wear_mask_message": "You may now chose to put on a mask for the day. Use §b/ww mask§f 1, 2 or 3 (respectively : Resistance, Speed and Strength). You have §b&timer&",
+        "wear_mask_message": "You may now chose to put on a mask for the day. Use §b/lg mask§f 1, 2 or 3 (respectively : Resistance, Speed and Strength). You have §b&timer&",
         "wear_mask_perform": "You just put the §b&mask&§r mask on",
         "used_mask": "You already used this mask",
         "mask_unknown": "Unknown mask",
@@ -828,7 +828,7 @@
       "trapper": {
         "display": "Trapper",
         "description": "Every morning, you will be able to track the position of a different player.",
-        "tracking_message": "You now track the position of a new player §b/ww track",
+        "tracking_message": "You now track the position of a new player §b/lg track",
         "tracking_perform": "You start tracking §b&player&",
         "get_track": "A Trapper is tracking you today",
         "command": "track"
@@ -836,7 +836,7 @@
       "astronomer": {
         "display": "Astronomer",
         "description": "Once per night, you can create an infinite trajectory between you and a random player present in the game (more than 20 blocks from it) that does not belong to the Village Camp. \nThe trajectory between the player and the Astronoma lasts 2 minutes and does not refresh if the player moves. ",
-        "command_description": "§b/ww telescope",
+        "command_description": "§b/lg telescope",
         "effect": "Night Vision",
         "tracking_perform": "You are starting to track a player §cwho is not a Villager§f for 2 minutes",
         "command": "telescope",
@@ -845,10 +845,10 @@
       "succubus": {
         "display": "Succubus",
         "charm": "Charmed : §b&list&\n",
-        "charm_command": "to charm §b/ww charm§b",
+        "charm_command": "to charm §b/lg charm§b",
         "none": "§cNone§f",
         "description": "You may charm a player who will have to win with you. If you die, the charmed players dies in your stead. The time necessary to charm is §b&timer&",
-        "charming_message": "You may now chose a player to charm §b/ww charm",
+        "charming_message": "You may now chose a player to charm §b/lg charm",
         "charming_beginning": "You started charming §b&player&",
         "charming_perform": "§b&player&§r is totally charmed : if you die, he will die in your stead",
         "get_charmed": "The succubus §b&player&§r charmed you, you now have to win with her. If the succubus were to die, you die in her stead.",
@@ -880,7 +880,7 @@
       "charmer": {
         "display": "Charmer",
         "description": "You have the power to make a player believe they are in love with you, but have to win without them. If your charmed dies before the end of the countdown, you lose 3 heart containers",
-        "choose": "Use §b/ww charm§f to charm a player, you have §b&timer&",
+        "choose": "Use §b/lg charm§f to charm a player, you have §b&timer&",
         "effects": "Speed and 10 hearts of absorption when the real lovers die",
         "command": "charm",
         "timer": "You will be able to kill your charmed &player& without penalty in &timer&",
@@ -922,9 +922,9 @@
         "effects": "Invisibility and 4 absorption hearts by removing armor",
         "command_incendiary": "madness",
         "feather": "Power: You can drop from &number& blocks every §b&timer&§f by right-clicking on a pen\n",
-        "incendiary_madness": "You can trigger incendiary madness every §b&timer&§f with §b/ww madness§f. It provides Speed I and sets fire to the player you type for §b&timer2&§f",
+        "incendiary_madness": "You can trigger incendiary madness every §b&timer&§f with §b/lg madness§f. It provides Speed I and sets fire to the player you type for §b&timer2&§f",
         "perform_madness": "You just unleashed your incendiary madness. It provides Speed I for §b&timer& and ignites players you type ",
-        "colldown_end": "You can trigger your incendiary madness again with §b/ww madness",
+        "colldown_end": "You can trigger your incendiary madness again with §b/lg madness",
         "colldown_end_tp": "You can teleport again with your feather",
         "role_reveal": "A player located below §b&number&§f blocks is §b&role&",
         "wait_cooldown_tp": "You must wait for cooldown to finish",
@@ -937,7 +937,7 @@
       },
       "howling_werewolf": {
         "display": "Howling Werewolf",
-        "description": "You can use §b3 times§f the scream. §b/ww howl§f. Whenever a Werewolf screams, you get §bGeared II§f for 7 seconds as well as the Wolf's nickname",
+        "description": "You can use §b3 times§f the scream. §b/lg howl§f. Whenever a Werewolf screams, you get §bGeared II§f for 7 seconds as well as the Wolf's nickname",
         "pseudo": "The screaming player is §b&player&§f"
       },
       "twin": {
@@ -960,7 +960,7 @@
       },
       "analyst": {
         "display": "Analyst",
-        "description": "You can observe (still §b&number&§f times) a player with: \n§b/ww observer§f to see whether or not they have any of the following effects: \nStrength, Resistance, Weakness, Speed, Invisible. \nYou can then analyze the player (1x per game) to know exactly what effects it poses. \nThe analysed player will be informed and §cif he is not a Village member§f, §cil will get the Analyst nickname§f.",
+        "description": "You can observe (still §b&number&§f times) a player with: \n§b/lg observer§f to see whether or not they have any of the following effects: \nStrength, Resistance, Weakness, Speed, Invisible. \nYou can then analyze the player (1x per game) to know exactly what effects it poses. \nThe analysed player will be informed and §cif he is not a Village member§f, §cil will get the Analyst nickname§f.",
         "has_effects": "The player §b&player&§f §ahas at least one following effects§f : Strength, Resistance, Weakness, Speed, Invisibility",
         "no_effects": "The player §b&player&§f does §cnot have any of the following effects§f : Strength, Resistance, Weakness, Speed, Invisibility",
         "effects": "The playes §b&player&§f has the following effects : &list&",
@@ -969,7 +969,7 @@
         "command_see": "observe",
         "command_analyse": "analyse",
         "cooldown": "There's a cooldown of §b&timer&",
-        "not_affected": "You may use this command only on a player previously observed through §b/ww observe§f",
+        "not_affected": "You may use this command only on a player previously observed through §b/lg observe§f",
         "timers": {
           "analyse_duration": "Analyst power unlock time (§b&timer&§r)"
         },
@@ -1005,8 +1005,8 @@
         "announce_info": "You receive the informations from your power",
         "info": "The player &player& had &number& golden apple(s) when you used your command. He now has &number2&",
         "command": "count",
-        "recover": "You may now use your power again. Do §b/ww count§f to use it",
-        "description": "Using §b/ww count§f, you may count the golden apples of the players in a range of §b&number&§f blocs around you.",
+        "recover": "You may now use your power again. Do §b/lg count§f to use it",
+        "description": "Using §b/lg count§f, you may count the golden apples of the players in a range of §b&number&§f blocs around you.",
         "power": "1/4 chance to regenerate 3 ♥ with a golden apple, eating food grants you 1 more food.",
         "configurations": {
           "distance": "Fruit merchant action range §b&number&"
@@ -1036,7 +1036,7 @@
       "tenebrous_werewolf": {
         "display": "Tenebrous Wolf",
         "description": "Once per game, during the night, you can blind all non-wolves within a radius of &number& for &time& seconds or until they are attacked by a wolf",
-        "description_command": "/ww darkness",
+        "description_command": "/lg darkness",
         "command": "darkness",
         "darkness": "The Dark Wolf has plunged you into darkness!",
         "darkness_wolves": "The Dark Wolf plunged part of the village into the darkness",
@@ -1054,7 +1054,7 @@
       "gravedigger": {
         "display": "Gravedigger",
         "description": "Stay §b10§f seconds where a player died to learn about the last §b6§f players they met. The corpse changes state every §b7§f minutes: §b0§f = 2/3 of the players and true role, §b1§f = 2/3 of the players, §b2§f = 1/3 of the players, §b3§f = nothing.",
-        "description_command": "Once per episode, §b/ww dig§f: track the next player whose death is announced. The tracking gets more precise as the corpse decays, and you get 1/3 more players on site.",
+        "description_command": "Once per episode, §b/lg dig§f: track the next player whose death is announced. The tracking gets more precise as the corpse decays, and you get 1/3 more players on site.",
         "command": "dig",
         "tracking_pending": "You will track the next player whose death is announced.",
         "already_tracking": "A tracking is already pending.",
@@ -1075,7 +1075,7 @@
         "description": "You only see the roles of dead players with a §8Dark§f aura or killed by a player with a §8Dark§f aura (no Honor-based chance). On each kill, black particles come out of the killer and spread to the players they meet, then to the players those meet, and so on. You see them from §b1§f to §b5§f minutes after the death.",
         "last_wishes": "Here are the wills of the last 4 dead",
         "self_death": "The Occultist died his last will: &wish&",
-        "command": "The Occultist is present in the game, you can do §b/ww will§f to write your last will."
+        "command": "The Occultist is present in the game, you can do §b/lg will§f to write your last will."
       },
       "hunter": {
         "display": "Hunter",
@@ -1084,7 +1084,7 @@
         "description_shoot": "Upon your death, you can shoot a player of your choice other than your Slayer",
         "items": "3 strings, 64 arrows, a power III book",
         "command": "shot",
-        "perform": "You can shoot a player other than your killer to make them lose 5 hearts with §b/ww shot§r. You have 30 seconds",
+        "perform": "You can shoot a player other than your killer to make them lose 5 hearts with §b/lg shot§r. You have 30 seconds",
         "invalid_target": "You cannot shoot this target",
         "success": "The hunter fired at &target&. He loses 5 hearts.",
         "werewolf_slain": "You killed a wolf; you dealt more wolves than before.",
@@ -1101,7 +1101,7 @@
         "display": "Thug",
         "description": "You can hide the §bnametag§f of a player every day, you get half of the golden apples if you have less than §b&number&§f blocks of the corpse",
         "power": "§b&number&%§f chance your ball will appear if you kill a §bplayer",
-        "command_message": "You can hide the §bnametag§f of a player, have §b/ww hide",
+        "command_message": "You can hide the §bnametag§f of a player, have §b/lg hide",
         "effect": "§bResistance§f after your first kill, an additional permanent heart per kill player",
         "death_message": "The §bThug§f killed &player& who was &role&",
         "new_heart": "You win an additional permanent heart as a result of the murder of &player&who had already killed someone",
@@ -1162,7 +1162,7 @@
         "display": "Spy",
         "command": "spy",
         "description": "After the §b&number&§f day, you may spy on a player. You will know how many story actions that player performs on the following day",
-        "use_power": "You can spy on a new player §b/ww spy",
+        "use_power": "You can spy on a new player §b/lg spy",
         "result": "The player &player& has performed &number& story action(s)",
         "perform": "You have started to spy on §b&player&",
         "day": "Power activated Day §b&number&",
@@ -1170,11 +1170,11 @@
       },
       "benefactor": {
         "display": "Benefactor",
-        "description": "3 times during the game (once every &timer&), you may grant 1 permanent ♥ to a player of your choice (excluding yourself) via §b/ww conferer§r. The targeted player will receive the gift §b3 minutes§f after the command is executed.",
+        "description": "3 times during the game (once every &timer&), you may grant 1 permanent ♥ to a player of your choice (excluding yourself) via §b/lg conferer§r. The targeted player will receive the gift §b3 minutes§f after the command is executed.",
         "effect": "You obtain a slow Regeneration effect (1 ♥/min) once you have fully used your power",
         "items": "2 Books Protection II",
         "command": "conferer",
-        "command_description": "/ww conferer",
+        "command_description": "/lg conferer",
         "cooldown": "You must wait before using your power again",
         "too_many_players": "You have already used your power on §b3§fplayers",
         "already_use_on_player": "You have already used your power over this player",
@@ -1215,7 +1215,7 @@
         "display": "Illusionist",
         "description": "On the first death after activating your power, a random player's nickname will be added to the Wolf list",
         "power": "One minute later, the player will know this and you will receive a list of three nicknames containing this one.",
-        "activate": "To enable your power §b/ww activate§f",
+        "activate": "To enable your power §b/lg activate§f",
         "already_activate": "Your power is §aactive",
         "reveal": "§bIllusionist§f added you to the list of Garous Wolves",
         "reveal_pseudos": "The username of the player you added to the Wolf list is one of the following: §b&names&",
@@ -1242,9 +1242,9 @@
       },
       "bonesetter": {
         "display": "Bonesetter",
-        "description": "You can grant your protection to 3 players in the game (except yourself) via §b/ww guerir§r. Targeted players are not notified. When a protected player falls below §b4♥️§f, they are automatically healed for §b3♥️§f. You receive a message when a heal triggers (without knowing who). You regenerate §b3♥️§f (instead of 2) when eating a golden apple.",
+        "description": "You can grant your protection to 3 players in the game (except yourself) via §b/lg guerir§r. Targeted players are not notified. When a protected player falls below §b4♥️§f, they are automatically healed for §b3♥️§f. You receive a message when a heal triggers (without knowing who). You regenerate §b3♥️§f (instead of 2) when eating a golden apple.",
         "command": "guerir",
-        "command_description": "/ww guerir",
+        "command_description": "/lg guerir",
         "too_many_players": "You have already used your power on §b3§fplayers",
         "already_use_on_player": "You have already used your power over this player",
         "perform": "§b&player& will be healed if he loses too much health!",
@@ -1277,7 +1277,7 @@
         "display": "Croupier",
         "description": "Each day you can select a player who will receive a message containing a random player's nickname and 3 roles, Among which is the role of this player.",
         "command": "distribute",
-        "perform": "You can distribute information to a player with §b/ww distribute§r you have §b&timer&",
+        "perform": "You can distribute information to a player with §b/lg distribute§r you have §b&timer&",
         "not_enough_players": "There are not enough players left to use this command",
         "yourself": "You cannot select yourself",
         "repeated_target": "You can only select the same player once",
@@ -1299,9 +1299,9 @@
         "strength": "Permanent Strength\n",
         "mother_message": "You feel the smell of one of your adoptive threads. You were close to him §b2§r minutes ago",
         "killed_brother_strength": "You managed to kill your brother. You have now §4Strength§r for the rest of the game",
-        "mother_dead": "Your mother is dead. Your rope has changed. §b/ww role§r to learn more.",
-        "family_change": "A family member has changed. §b/ww role§r to learn more.",
-        "family_init": "You know your family. §b/ww role§r to learn more.",
+        "mother_dead": "Your mother is dead. Your rope has changed. §b/lg role§r to learn more.",
+        "family_change": "A family member has changed. §b/lg role§r to learn more.",
+        "family_init": "You know your family. §b/lg role§r to learn more.",
         "configuration": {
           "distance_brother": "Distance between brothers §b&number&§f blocks"
         }
@@ -1309,7 +1309,7 @@
       "inquisitor": {
         "display": "Inquisitor",
         "description": "At the beginning of the day, you can choose a player. If the player is a §cWolf§, he loses his powers and effects. If the target player is not a Wolf, you lose your power",
-        "smite_message": "Each player with §b/ww punishment§r, you have §b&timer&",
+        "smite_message": "Each player with §b/lg punishment§r, you have §b&timer&",
         "command": "punishment",
         "smite_disable": "§bInquisitor§f has changed you. You lose your effects and powers definitively",
         "smite_success": "Your target is a Wolf, so it definitively loses all its powers and effects",
@@ -1333,8 +1333,8 @@
       },
       "mastermind": {
         "display": "Mastermind",
-        "description": "You can guess players' roles with §b/ww guess player§r. If you guess correctly, you win a permanent heart, otherwise you lose one.",
-        "command": "§b/ww mindsilence player§r for a permanent heart, disable the king of a player you guessed",
+        "description": "You can guess players' roles with §b/lg guess player§r. If you guess correctly, you win a permanent heart, otherwise you lose one.",
+        "command": "§b/lg mindsilence player§r for a permanent heart, disable the king of a player you guessed",
         "repeat_target": "You have already tried to guess this player's role",
         "guess_success": "You guessed the role of &player&. You get an additional permanent heart",
         "guess_fail": "You have mistaken your role. Therefore, you lose a permanent heart",
@@ -1350,7 +1350,7 @@
       "silencer_werewolf": {
         "display": "Silencer Werewolf",
         "description": "Once a night, as long as there are more villagers than wolves, you can try to guess the role of a villager. If you succeed, it will lose its powers. If you mislead, you will not be able to use this command until the end of the game",
-        "desc_command": "/ww guess player",
+        "desc_command": "/lg guess player",
         "guess_success": "You guessed the role of &player&. It loses its powers",
         "guess_fail": "You were misleading as a role. You can no longer use this command",
         "disable_target": "The Muzzling Wolf found your role and deactivated your powers until the end of the game",
@@ -1359,9 +1359,9 @@
       },
       "bloodthirsty_werewolf": {
         "display": "Bloodthirsty Werewolf",
-        "description_command": "/ww track",
+        "description_command": "/lg track",
         "command": "track",
-        "description": "You see red particles on the ground where players with recent wounds walk. A wound heals over time and leaves fewer and fewer traces. With §c/ww track <player>§f, that player's traces are highlighted and last longer. You can track a new player §b&time&§f after your previous target dies.",
+        "description": "You see red particles on the ground where players with recent wounds walk. A wound heals over time and leaves fewer and fewer traces. With §c/lg track <player>§f, that player's traces are highlighted and last longer. You can track a new player §b&time&§f after your previous target dies.",
         "power_enable": "You can track a player",
         "power_disable": "You cannot track players at the moment",
         "power_already_used": "You are already tracking player §b&player&§f",
@@ -1395,7 +1395,7 @@
       },
       "bohemian": {
         "display": "Bohemian",
-        "description": "You start the game with an Honor level of §b1§f. You may sacrifice your Honor levels via §b/ww boheme§r [Player] [1-2-3] (once every §b&timer&§f) to gain information about the targeted player:\n§b1§f: Target's Honor level\n§b2§f: Number of commands the target has been the target of, and the nature of the last one\n§b3§f: Target's camp (Villager, Werewolves or other)\nAt each episode start, you are informed of your current Honor level (current: §b&number&§f).",
+        "description": "You start the game with an Honor level of §b1§f. You may sacrifice your Honor levels via §b/lg boheme§r [Player] [1-2-3] (once every §b&timer&§f) to gain information about the targeted player:\n§b1§f: Target's Honor level\n§b2§f: Number of commands the target has been the target of, and the nature of the last one\n§b3§f: Target's camp (Villager, Werewolves or other)\nAt each episode start, you are informed of your current Honor level (current: §b&number&§f).",
         "command": "boheme",
         "honor_level": "Your current Honor level is §b&number&§f",
         "cooldown": "You must wait before using your power again",
@@ -1410,14 +1410,14 @@
       },
       "disloyal_werewolf": {
         "display": "Disloyal Werewolf",
-        "description": "You have Strength I at night (its % depends on your Honor). Twice per game, you can reduce by 1 the Honor of players within §b30§f blocks via §b/ww nuire§r (you are not affected, affected Werewolves are notified). Once per game, you can howl via §b/ww hurler§r. You gain Speed I and §b2♥§f Absorption for 1 minute if you kill a player.",
+        "description": "You have Strength I at night (its % depends on your Honor). Twice per game, you can reduce by 1 the Honor of players within §b30§f blocks via §b/lg nuire§r (you are not affected, affected Werewolves are notified). Once per game, you can howl via §b/lg hurler§r. You gain Speed I and §b2♥§f Absorption for 1 minute if you kill a player.",
         "nuire_command": "nuire",
         "nuire_perform": "You reduced the Honor of §b&number&§f nearby player(s)",
         "nuire_warn": "§b&player&§f (Disloyal Werewolf) reduced your Honor by 1"
       },
       "avocat": {
         "display": "Lawyer",
-        "description": "Once every §b&number&s§f, you can prevent a player's Honor from decreasing for §b&number2&s§f via §b/ww defendre§r [Name]. The defended player's Honor can still increase. You cannot defend the same player twice in a row. At the end of the §b&number2&s§f, you are notified of how much the defended player's Honor would have decreased if you had not defended them. If their Honor did not vary at all, you learn its exact value.",
+        "description": "Once every §b&number&s§f, you can prevent a player's Honor from decreasing for §b&number2&s§f via §b/lg defendre§r [Name]. The defended player's Honor can still increase. You cannot defend the same player twice in a row. At the end of the §b&number2&s§f, you are notified of how much the defended player's Honor would have decreased if you had not defended them. If their Honor did not vary at all, you learn its exact value.",
         "command": "defendre",
         "cooldown": "You must wait §b&number&§f minute(s) before using your power again",
         "same_target": "You cannot defend the same player twice in a row",
@@ -1440,7 +1440,7 @@
       },
       "renegade": {
         "display": "Renegade",
-        "description": "All players randomly receive a color (§9blue§f or §cred§f) corresponding to a camp between Village and Werewolves. You can discover a player's color by staying within §b&number&§f blocks of them for §b&timer&§f. After discovery, you can swap your color with theirs via §b/ww swap§r [Player] (1x/episode). You have a balance bar filled at 50% of each color. By staying near a player, the associated color increases and the other decreases. At 100% of one color, you join the associated camp. At the start of episode 6, you obligatorily join the camp of the majority color. Once you join a camp, you learn how many players of the opposite camp are among those whose matching color you have discovered. You gain Resistance 0.5: at night if you join the Village, during the day if you join the Werewolves.",
+        "description": "All players randomly receive a color (§9blue§f or §cred§f) corresponding to a camp between Village and Werewolves. You can discover a player's color by staying within §b&number&§f blocks of them for §b&timer&§f. After discovery, you can swap your color with theirs via §b/lg swap§r [Player] (1x/episode). You have a balance bar filled at 50% of each color. By staying near a player, the associated color increases and the other decreases. At 100% of one color, you join the associated camp. At the start of episode 6, you obligatorily join the camp of the majority color. Once you join a camp, you learn how many players of the opposite camp are among those whose matching color you have discovered. You gain Resistance 0.5: at night if you join the Village, during the day if you join the Werewolves.",
         "command": "swap",
         "discover": "You discovered that §b&player&§f has the &color& color.",
         "blue": "§9Blue§f",
@@ -1462,7 +1462,7 @@
       },
       "ronin": {
         "display": "Ronin",
-        "description": "You must win alone. You start with Honor §b&number2&§f and have your own Honor table ranging from §b&number2&§f to §b&number3&§f. You gain the advantages of the highest level reached (current: §b&number&§f, peak: §b&number1&§f). Your Honor gains are doubled, losses unchanged. Killing a solo role or visiting all 4 sanctuaries grants §b+2§f. Not respecting groups costs §b-1§f. You permanently see the Honor polarity of players via particles (§fwhite§f = positive, §cred§f = negative). You can challenge a player to a duel via §b/ww duel§r [Player] (1x/episode). Power depends on your Honor, nature depends on the target's polarity: white particles → Hemorrhage, red particles → Silence. Hemorrhage: each melee hit deals §c-0.5♥§f with a 5-second delay. Silence: the target's powers are disabled for the duration.",
+        "description": "You must win alone. You start with Honor §b&number2&§f and have your own Honor table ranging from §b&number2&§f to §b&number3&§f. You gain the advantages of the highest level reached (current: §b&number&§f, peak: §b&number1&§f). Your Honor gains are doubled, losses unchanged. Killing a solo role or visiting all 4 sanctuaries grants §b+2§f. Not respecting groups costs §b-1§f. You permanently see the Honor polarity of players via particles (§fwhite§f = positive, §cred§f = negative). You can challenge a player to a duel via §b/lg duel§r [Player] (1x/episode). Power depends on your Honor, nature depends on the target's polarity: white particles → Hemorrhage, red particles → Silence. Hemorrhage: each melee hit deals §c-0.5♥§f with a 5-second delay. Silence: the target's powers are disabled for the duration.",
         "command": "duel",
         "honor_change": "Your Honor is now §b&number&§f",
         "hemorrhage_start": "You challenge §b&player&§f to a duel (Hemorrhage)!",
@@ -1484,7 +1484,7 @@
       },
       "pyromane": {
         "display": "Pyromaniac",
-        "description": "You must win alone. You can cover 2 players you've met with oil via §b/ww recouvrir§r [Name1] [Name2] (1x/&timer&). Targets are instantly notified. You can ignite all covered players via §b/ww enflammer§r (1x/episode). Ignited players are no longer covered, lose §c&number&♥§f permanent for &timer1&, and have Resistance -0.5 against you (permanent, +0.25 per subsequent burn, minimum -1.5). You can condemn a building via §b/ww condamner§r (1x/episode, must be inside a building). The building catches fire in &timer2&-&timer3& for &timer4&. Any player approaching the burning building gets covered with oil. After the fire, the urn capacity (if vote office) is halved. You can apply Sharpness IV on your sword.",
+        "description": "You must win alone. You can cover 2 players you've met with oil via §b/lg recouvrir§r [Name1] [Name2] (1x/&timer&). Targets are instantly notified. You can ignite all covered players via §b/lg enflammer§r (1x/episode). Ignited players are no longer covered, lose §c&number&♥§f permanent for &timer1&, and have Resistance -0.5 against you (permanent, +0.25 per subsequent burn, minimum -1.5). You can condemn a building via §b/lg condamner§r (1x/episode, must be inside a building). The building catches fire in &timer2&-&timer3& for &timer4&. Any player approaching the burning building gets covered with oil. After the fire, the urn capacity (if vote office) is halved. You can apply Sharpness IV on your sword.",
         "cover_command": "recouvrir",
         "ignite_command": "enflammer",
         "burn_command": "condamner",
@@ -1527,7 +1527,7 @@
       },
       "mesquin_werewolf": {
         "display": "Petty Werewolf",
-        "description": "You possess the §bStrength I§f effect at night (its % depends on your Honor). §bThree times per game§f, you can §brig a ballot box§f by interacting with it (right-click on the jukebox), even outside of voting sessions. Villagers who vote in a rigged ballot box §bdo not gain any Honor§f. Once per game, you can let out a howl via §b/ww hurler§r. You gain §bSpeed I§f and §b2♥§f of Absorption for 1 minute if you kill a player.",
+        "description": "You possess the §bStrength I§f effect at night (its % depends on your Honor). §bThree times per game§f, you can §brig a ballot box§f by interacting with it (right-click on the jukebox), even outside of voting sessions. Villagers who vote in a rigged ballot box §bdo not gain any Honor§f. Once per game, you can let out a howl via §b/lg hurler§r. You gain §bSpeed I§f and §b2♥§f of Absorption for 1 minute if you kill a player.",
         "rig_perform": "You have rigged this ballot box. Villagers who vote in it will not gain any Honor.",
         "rig_no_use": "You have no more rigging available.",
         "rig_already": "This ballot box is already rigged.",
@@ -1535,7 +1535,7 @@
       },
       "alerter_werewolf": {
         "display": "Alerter Werewolf",
-        "description": "Once per episode, you can target a player with §b/ww alerte§f. If you stay §b&number&§f seconds near your target, you reveal their role to another random Werewolf. You cannot alert on a member of your own camp. You learn the name of the alerted Werewolf, and they learn yours.",
+        "description": "Once per episode, you can target a player with §b/lg alerte§f. If you stay §b&number&§f seconds near your target, you reveal their role to another random Werewolf. You cannot alert on a member of your own camp. You learn the name of the alerted Werewolf, and they learn yours.",
         "command": "alerte",
         "distance": "Alert distance (§b&number&§f blocks)",
         "perform": "You start following §b&player&§f. Stay nearby for §b&number&§f seconds to alert a Werewolf.",
@@ -1557,12 +1557,12 @@
       "death_message_with_role": "§b&player&§r died, he was a §b&role&",
       "death_message_with_camp": "§b&player&§r died, he was a member of the §b&role&",
       "death_message": "§b&player&§r died",
-      "review_role": "To see your role's description again, §b/ww role",
+      "review_role": "To see your role's description again, §b/lg role",
       "troll": "Well, the joke has gone on for long enough ! Here's your real role : ",
       "lover_troll": "The Valentine's Day joke is over, your love was an illusion",
       "night": "It's Night §b&number&§r ☼",
       "start": {
-        "message": "You have §b&timer&§r of invulnerability\n§f More informations about the game §b/ww h",
+        "message": "You have §b&timer&§r of invulnerability\n§f More informations about the game §b/lg h",
         "top_title": "Game is Starting",
         "bot_title": "§bHave a good game"
       },
@@ -1580,7 +1580,7 @@
       "join_spec": "The spectator §b&player&§r joins the game",
       "join_moderator": "The moderator §b&player&§r joins the game",
       "queue": "§b&player&§r has joined the queue (position: §b&number&§r)",
-      "rank": "§b/ww rank§r to see your position in the queue",
+      "rank": "§b/lg rank§r to see your position in the queue",
       "resurrection": "You just came back to life"
     },
     "end": {
@@ -1686,9 +1686,21 @@
         "preview": {
           "command": "preview",
           "description": "Teleport to the game map",
-          "map": "You have been teleported to the center of the game map\n §b/a preview§r to return to lobby",
+          "map": "You have been teleported to the center of the game map\n §b/h preview§r to return to lobby",
           "lobby": "You have returned to the lobby",
           "create": "Creating map, please wait..."
+        },
+        "fixlake": {
+          "command": "fixlake",
+          "description": "Fill surface water around you (or /h fixlake stop)",
+          "start": "Water fill started (radius §b&number&§r, §b&chunks&§r chunks)...",
+          "progress": "§eFixLake: §b&number&%",
+          "done": "FixLake completed (§b&chunks&§r chunks, §b&blocks&§r blocks replaced)",
+          "stopped": "FixLake cancelled",
+          "not_running": "No FixLake task is running",
+          "already_running": "A FixLake task is already running (§b/h fixlake stop§r to cancel)",
+          "invalid_radius": "Invalid radius (integer expected)",
+          "no_world": "No game map is loaded"
         },
         "tp_group": {
           "command": "tpgroup",
@@ -1790,7 +1802,7 @@
           "command": "chatww",
           "prefix": "[§cChat LG§r] &message&",
           "modo": "[§c&name&§r] &message&",
-          "announce": "You have §b&timer&§f seconds write §b&number&§f message(s) in the Werewolf chat §b/ww chatww§r <message>, be careful, there are roles which can read the chat's content",
+          "announce": "You have §b&timer&§f seconds write §b&number&§f message(s) in the Werewolf chat §b/lg chatww§r <message>, be careful, there are roles which can read the chat's content",
           "timer": "The time to write in the Werewolf chat is over",
           "not_access": "Yu cannot write in the Werewolf chat",
           "disable": "The Werewolf chat is disabled",
@@ -2048,7 +2060,7 @@
       "bot": "§7Plugin made by §bPh1Lou"
     },
     "action_bar": {
-      "generation": "Map §4not generated§r /a generation",
+      "generation": "Map §4not generated§r /h generation",
       "progress": "Generation §b&progress&%",
       "in_game": "§7Center §b&min& §7at§b &max& §7blocs | Y §b&height&",
       "create_tp_point": "TP points creation: §b&number&§r/§b&sum&§r",
@@ -2155,7 +2167,7 @@
         "not_allowed": "You do not have the right to use the §cHowling",
         "disabled": "Howling off",
         "warn": "A player has just used the §cHowl",
-        "can_use": "You can use the §cHowl§f with §b/ww howl"
+        "can_use": "You can use the §cHowl§f with §b/lg howl"
       },
       "show_role_to_death": {
         "name": "Displays Role on Death"
@@ -2191,7 +2203,7 @@
         "vote_not_yet_activated": "Votes are not enabled yet",
         "vote_result": "§b&player&§f is the one with the most votes: §b&number&§r. It has poison for 15 seconds",
         "no_result_more_one": "No players voted more than twice",
-        "vote_time": "It is time to vote §b/ww vote§r You have §b&timer&",
+        "vote_time": "It is time to vote §b/lg vote§r You have §b&timer&",
         "not_met": "You cannot vote a player you haven't met within §b&number& blocks",
         "distance_voted": "Voted player is §b&number&§f blocks +- 100"
       },
@@ -2516,7 +2528,7 @@
       "swap": {
         "name": "Swap",
         "message": "[§5Swap§r] Two people had their roles swapped",
-        "concerned": "Your role has been swapped §b/ww role§f do discover your new one",
+        "concerned": "Your role has been swapped §b/lg role§f do discover your new one",
         "description": "Once during the game,\n before the Werewolves know their teammates\n 2 roles are swapped"
       },
       "discord": {
@@ -2591,7 +2603,7 @@
         "name": "Night Assembly",
         "description": "The Werewolves receive a message \nat the start of the first night of a random episode \nfrom episode 3 onward.\n They then have 1 minute to target a player \nwith the command /lg assemblee [Name]. \nAt the end of the minute: voters lose -1 Honor \nand receive a particle trail on the ground \nleading to the location of the most targeted player at the end of the assembly; \nnon-voters gain +1 Honor; \nthe targeted player is informed that they were targeted at the end of the night \nand receives the Weakness I effect until the end of the episode.",
         "command": "assemblee",
-        "announce": "§5Night Assembly§r! You have §b1 minute§r to target a player with §b/ww assemblee [Name]§r. Voters lose §c-1 Honor§r but get the direction of the most targeted player. Non-voters gain §a+1 Honor§r.",
+        "announce": "§5Night Assembly§r! You have §b1 minute§r to target a player with §b/lg assemblee [Name]§r. Voters lose §c-1 Honor§r but get the direction of the most targeted player. Non-voters gain §a+1 Honor§r.",
         "vote_perform": "You voted to target §b&player&§r.",
         "voted": "You took part in the assembly. §c-1 Honor§r. An arrow points you toward the most targeted player.",
         "not_voted": "You did not take part in the assembly. §a+1 Honor§r.",
@@ -2756,8 +2768,8 @@
         "timer_application": "Application period (§b&timer&§f)",
         "timer_vote_mayor": "Duration of voting for the Mayor (§b&timer&§f)",
         "application": "Application: §b&application&",
-        "begin": "This is the beginning of the Mayor's elections, to present you §b/ww election§f <message to convince voters>you have §b&timer&",
-        "vote": "This is the time for voting. Vote for your mayor with §b/ww election§f, you have §b&timer&",
+        "begin": "This is the beginning of the Mayor's elections, to present you §b/lg election§f <message to convince voters>you have §b&timer&",
+        "vote": "This is the time for voting. Vote for your mayor with §b/lg election§f, you have §b&timer&",
         "result": "Mayor &forme& §b&name&§f has been chosen with §b&votes&§f votes. It has a double vote in addition to its shape power"
       }
     },

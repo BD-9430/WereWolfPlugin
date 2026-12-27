@@ -103,7 +103,7 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
         TextComponent assassinateMessage = VersionUtils.getVersionUtils().createClickableText(
                 game.translate(Prefix.YELLOW, "werewolf.roles.assassin.assassinate_message",
                         Formatter.player(victim.getName())),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.assassin.command"),
                         victim.getUUID()),
                 ClickEvent.Action.RUN_COMMAND);

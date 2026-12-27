@@ -145,7 +145,7 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
 
         TextComponent name = VersionUtils.getVersionUtils().createClickableText(
                 game.translate("werewolf.roles.sister.name"),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.sister.command_name"),
                         killerWW == null ? "pve" : killerWW.getUUID().toString()),
                 ClickEvent.Action.RUN_COMMAND,
@@ -157,7 +157,7 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
         textComponent.addExtra(game.translate("werewolf.roles.sister.or"));
 
         TextComponent role = VersionUtils.getVersionUtils().createClickableText(game.translate("werewolf.roles.sister.role"),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.sister.command_role"),
                         killerWW == null ? "pve" : killerWW.getUUID().toString()),
                 ClickEvent.Action.RUN_COMMAND,

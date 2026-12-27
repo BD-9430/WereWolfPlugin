@@ -52,6 +52,12 @@ public class WorldFileData {
                 }
             }
             if (!newData.regionFolder.exists() || !newData.regionFolder.isDirectory()) {
+                File modernRegion = findDimensionRegionFolder(newData.world, world.getEnvironment());
+                if (modernRegion != null) {
+                    newData.regionFolder = modernRegion;
+                }
+            }
+            if (!newData.regionFolder.exists() || !newData.regionFolder.isDirectory()) {
                 newData.sendMessage("Could not validate folder for world's region files. Looked in " + newData.world.getPath() + " for valid DIM* folder with a region folder in it.");
                 return null;
             }
@@ -68,6 +74,36 @@ public class WorldFileData {
         }
 
         return newData;
+    }
+
+    private static File findDimensionRegionFolder(File worldFolder, World.Environment environment) {
+        File dimensionsRoot = new File(worldFolder, "dimensions");
+        if (!dimensionsRoot.isDirectory()) {
+            return null;
+        }
+        String preferredDim = environment == World.Environment.NETHER ? "the_nether"
+                : environment == World.Environment.THE_END ? "the_end" : "overworld";
+        File preferred = new File(new File(new File(dimensionsRoot, "minecraft"), preferredDim), "region");
+        if (preferred.isDirectory()) {
+            return preferred;
+        }
+        File[] namespaces = dimensionsRoot.listFiles(File::isDirectory);
+        if (namespaces == null) {
+            return null;
+        }
+        for (File namespace : namespaces) {
+            File[] dims = namespace.listFiles(File::isDirectory);
+            if (dims == null) {
+                continue;
+            }
+            for (File dim : dims) {
+                File possible = new File(dim, "region");
+                if (possible.isDirectory()) {
+                    return possible;
+                }
+            }
+        }
+        return null;
     }
 
     // return a region file by index

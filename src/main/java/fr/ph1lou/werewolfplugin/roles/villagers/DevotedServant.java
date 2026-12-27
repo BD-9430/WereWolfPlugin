@@ -130,7 +130,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
         TextComponent resurrectionMessage = VersionUtils.getVersionUtils().createClickableText(
                 game.translate(
                         Prefix.YELLOW, "werewolf.roles.devoted_servant.click"),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.devoted_servant.command"),
                         event.getPlayerWW().getUUID()),
                 ClickEvent.Action.RUN_COMMAND

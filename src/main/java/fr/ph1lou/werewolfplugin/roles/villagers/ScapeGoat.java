@@ -68,7 +68,7 @@ public class ScapeGoat extends RoleImpl implements IPower, IAffectedPlayers {
                 .forEach(iPlayerWW -> {
                     TextComponent select = VersionUtils.getVersionUtils().createClickableText(
                             game.translate("werewolf.roles.scape_goat.select", Formatter.player(iPlayerWW.getName())),
-                            String.format("/ww %s %s",
+                            String.format("/lg %s %s",
                                     game.translate("werewolf.roles.scape_goat.command_name"),
                                     iPlayerWW.getUUID().toString()),
                             ClickEvent.Action.RUN_COMMAND

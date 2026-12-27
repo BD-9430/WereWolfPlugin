@@ -122,7 +122,7 @@ public class Witch extends RoleImpl implements IPowers {
         if (hasPower(POWER_LIFE)) {
             TextComponent life = VersionUtils.getVersionUtils().createClickableText(
                     game.translate("werewolf.roles.witch.life_potion"),
-                    String.format("/ww %s %s",
+                    String.format("/lg %s %s",
                             game.translate("werewolf.roles.witch.command_life"),
                             playerWW.getUUID()),
                     ClickEvent.Action.RUN_COMMAND);
@@ -132,7 +132,7 @@ public class Witch extends RoleImpl implements IPowers {
         if (hasPower(POWER_DEATH) && playerWW.getLastKiller().isPresent()) {
             TextComponent death = VersionUtils.getVersionUtils().createClickableText(
                     game.translate("werewolf.roles.witch.death_potion"),
-                    String.format("/ww %s %s",
+                    String.format("/lg %s %s",
                             game.translate("werewolf.roles.witch.command_death"),
                             playerWW.getUUID()),
                     ClickEvent.Action.RUN_COMMAND);

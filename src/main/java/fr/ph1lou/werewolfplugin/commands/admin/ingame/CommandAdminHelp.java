@@ -28,9 +28,9 @@ public class CommandAdminHelp implements ICommand {
             if (!adminCommand.getMetaDatas().descriptionKey().isEmpty()) {
 
                 TextComponent textComponent = VersionUtils.getVersionUtils().createClickableText(
-                        String.format("/a §b%s ",
+                        String.format("/h §b%s ",
                                 game.translate(adminCommand.getMetaDatas().key())),
-                        String.format("/a %s ",
+                        String.format("/h %s ",
                                 game.translate(adminCommand.getMetaDatas().key())),
                         ClickEvent.Action.SUGGEST_COMMAND,
                         game.translate(adminCommand.getMetaDatas().descriptionKey()));

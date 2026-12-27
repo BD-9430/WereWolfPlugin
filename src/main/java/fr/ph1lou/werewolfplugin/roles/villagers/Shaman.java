@@ -71,7 +71,7 @@ public class Shaman extends RoleImpl implements IAffectedPlayers {
 
         TextComponent textComponent = VersionUtils.getVersionUtils().createClickableText(
                 game.translate(Prefix.YELLOW, "werewolf.roles.shaman.choice_message"),
-                String.format("/ww %s %s",
+                String.format("/lg %s %s",
                         game.translate("werewolf.roles.shaman.command"), playerWW.getUUID()),
                 ClickEvent.Action.RUN_COMMAND
         );

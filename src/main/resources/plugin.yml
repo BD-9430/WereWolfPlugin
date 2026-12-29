@@ -1,5 +1,5 @@
 name: WereWolfPlugin
-version: "1.14"
+version: "1.15-SNAPSHOT"
 api-version: "1.13"
 author: Ph1Lou
 main: fr.ph1lou.werewolfplugin.Main

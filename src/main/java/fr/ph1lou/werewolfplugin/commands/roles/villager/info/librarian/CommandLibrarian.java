@@ -51,7 +51,7 @@ public class CommandLibrarian implements IParameterizedCommandRole {
         TextComponent contributionMessage = VersionUtils.getVersionUtils().createClickableText(game.translate(
                 Prefix.YELLOW, "werewolf.roles.librarian.message"),
                 String.format(
-                        "/ww %s",
+                        "/lg %s",
                         game.translate("werewolf.roles.librarian.request_command")),
                 ClickEvent.Action.SUGGEST_COMMAND
                 );

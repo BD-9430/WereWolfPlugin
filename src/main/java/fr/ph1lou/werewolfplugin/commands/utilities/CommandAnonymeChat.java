@@ -88,7 +88,7 @@ public class CommandAnonymeChat implements ICommand {
                                             "werewolf.commands.player.anonymous_chat.send",
                                             Formatter.player(game.translate("werewolf.commands.player.anonymous_chat.anonyme")),
                                             Formatter.format("&message&", sb.toString())),
-                                    String.format("/ww %s ? %s ",
+                                    String.format("/lg %s ? %s ",
                                             game.translate("werewolf.commands.player.anonymous_chat.command"),
                                             player.getUniqueId()),
                                     ClickEvent.Action.SUGGEST_COMMAND

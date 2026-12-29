@@ -92,7 +92,7 @@ public class StuffsGUI implements InventoryProvider {
             game.getStuffs().getStartLoot().forEach(inventory::addItem);
 
             TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.stuff_start.valid"),
-                    String.format("/a %s", game.translate("werewolf.commands.admin.stuff_start.command")),
+                    String.format("/h %s", game.translate("werewolf.commands.admin.stuff_start.command")),
                     ClickEvent.Action.RUN_COMMAND);
 
             player.spigot().sendMessage(msg);
@@ -127,7 +127,7 @@ public class StuffsGUI implements InventoryProvider {
             stuffManager.getDeathLoot().forEach(inventory::addItem);
 
             TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_death.valid"),
-                    String.format("/a %s", game.translate("werewolf.commands.admin.loot_death.command")),
+                    String.format("/h %s", game.translate("werewolf.commands.admin.loot_death.command")),
                     ClickEvent.Action.RUN_COMMAND);
             player.spigot().sendMessage(msg);
             player.closeInventory();

@@ -5,8 +5,8 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.ICommand;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfplugin.utils.TextFormatter;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 @AdminCommand(key = "werewolf.commands.admin.info.command",
@@ -28,6 +28,6 @@ public class CommandInfo implements ICommand {
             sb.append(w).append(" ");
         }
         Bukkit.broadcastMessage(game.translate("werewolf.commands.admin.info.send",
-                Formatter.format("&message&", ChatColor.translateAlternateColorCodes('&', sb.toString()))));
+                Formatter.format("&message&", TextFormatter.format(sb.toString()))));
     }
 }

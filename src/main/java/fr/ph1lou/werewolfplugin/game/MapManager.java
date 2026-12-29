@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.commands.admin.ingame.CommandFixLake;
 import fr.ph1lou.werewolfplugin.worldloader.WorldFillTask;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
@@ -27,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.OptionalLong;
 
 
 public class MapManager implements IMapManager {
@@ -80,8 +82,16 @@ public class MapManager implements IMapManager {
         WorldCreator wc = new WorldCreator("werewolf_map");
         wc.environment(World.Environment.NORMAL);
         wc.type(WorldType.NORMAL);
+        boolean usedSeedBank = false;
+        if (roofed) {
+            OptionalLong seed = SeedBank.nextSeed();
+            if (seed.isPresent()) {
+                wc.seed(seed.getAsLong());
+                usedSeedBank = true;
+            }
+        }
         this.world = wc.createWorld();
-        setWorld(roofed);
+        setWorld(roofed, usedSeedBank);
     }
 
     @Override
@@ -91,6 +101,11 @@ public class MapManager implements IMapManager {
 
     @Override
     public void loadMap(@Nullable File map) {
+
+        if (this.world == null) {
+            this.createMap();
+            return;
+        }
 
         File werewolfWorld = this.world.getWorldFolder();
 
@@ -114,6 +129,8 @@ public class MapManager implements IMapManager {
         if (world == null) {
             return;
         }
+
+        CommandFixLake.stopActiveTask();
 
         if (wft != null) {
             wft.cancel();
@@ -216,6 +233,10 @@ public class MapManager implements IMapManager {
     }
 
     public void setWorld(boolean roofed) {
+        setWorld(roofed, false);
+    }
+
+    private void setWorld(boolean roofed, boolean usedSeedBank) {
 
         Main main = JavaPlugin.getPlugin(Main.class);
 
@@ -232,14 +253,18 @@ public class MapManager implements IMapManager {
         world.save();
 
         world.getWorldBorder().reset();
+        world.getWorldBorder().setCenter(0, 0);
 
-        if (roofed) {
+        if (roofed && !usedSeedBank) {
             VersionUtils.getVersionUtils().findBiome(world)
                     .thenAccept(location -> Bukkit.getScheduler()
-                            .scheduleSyncDelayedTask(main, () -> this
-                                    .generatePlatform(world, location.getBlockX(), location.getBlockZ())));
+                            .scheduleSyncDelayedTask(main, () -> {
+                                if (location != null && world.equals(this.world)) {
+                                    this.generatePlatform(world, location.getBlockX(), location.getBlockZ());
+                                }
+                            }));
         } else {
-            this.generatePlatform(world, world.getSpawnLocation().getBlockX(), world.getSpawnLocation().getBlockZ());
+            this.generatePlatform(world, 0, 0);
         }
     }
 

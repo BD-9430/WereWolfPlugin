@@ -31,7 +31,7 @@ public class PatchPotions implements Listener {
         this.game = game;
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     private void onPatchPotion(EntityDamageByEntityEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -47,8 +47,16 @@ public class PatchPotions implements Listener {
         }
 
         if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) {
-
-            RequestStrengthRateEvent requestStrengthRateEvent = new RequestStrengthRateEvent(damagerWW, game.getConfig().getStrengthRate());
+            int strengthRate = game.getConfig().getStrengthRate();
+            CustomEffectListener customEffects = CustomEffectListener.get(game);
+            if (customEffects != null) {
+                double customStrength = customEffects.getEffectPercent(
+                        damager.getUniqueId(), CustomEffectListener.CustomEffectType.STRENGTH);
+                if (customStrength > 0) {
+                    strengthRate = (int) Math.round(customStrength);
+                }
+            }
+            RequestStrengthRateEvent requestStrengthRateEvent = new RequestStrengthRateEvent(damagerWW, strengthRate);
             Bukkit.getPluginManager().callEvent(requestStrengthRateEvent);
 
             if (damager.getActivePotionEffects().stream()
@@ -59,10 +67,19 @@ public class PatchPotions implements Listener {
                                    (1 + requestStrengthRateEvent.getStrengthRate() / 100f));
         }
         if (player.hasPotionEffect(UniversalPotionEffectType.RESISTANCE.getPotionEffectType())) {
-            if (game.getConfig().getResistanceRate() >= 100) {
+            double resistanceRate = game.getConfig().getResistanceRate();
+            CustomEffectListener customEffects = CustomEffectListener.get(game);
+            if (customEffects != null) {
+                double customResistance = customEffects.getEffectPercent(
+                        player.getUniqueId(), CustomEffectListener.CustomEffectType.RESISTANCE);
+                if (customResistance > 0) {
+                    resistanceRate = customResistance;
+                }
+            }
+            if (resistanceRate >= 100) {
                 event.setCancelled(true);
             }
-            event.setDamage(event.getDamage() * (100 - game.getConfig().getResistanceRate()) / 80f);
+            event.setDamage(event.getDamage() * (100 - resistanceRate) / 80f);
         }
     }
 

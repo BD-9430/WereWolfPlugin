@@ -99,6 +99,12 @@ public class AdvancedSettingsGUI implements InventoryProvider {
                         .setLore(game.translate("werewolf.menus.troll.current", Formatter.role(game.translate(config.getTrollKey()))))
                         .build()), e -> TrollChoiceGUI.getInventory(player, Category.WEREWOLF).open(player)));
 
+        contents.set(0, 3, ClickableItem.of((
+                new ItemBuilder(Material.BLAZE_POWDER)
+                        .setDisplayName(game.translate("werewolf.menus.custom_effects.name"))
+                        .setLore(Collections.singletonList(game.translate("werewolf.menus.custom_effects.lore")))
+                        .build()), e -> CustomEffectsGUI.INVENTORY.open(player)));
+
         contents.set(0, 8, ClickableItem.of((
                 new ItemBuilder(Material.GOLD_NUGGET)
                         .setDisplayName(game.translate("werewolf.menus.advanced_tool.particles"))

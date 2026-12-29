@@ -14,8 +14,10 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.commands.Admin;
 import fr.ph1lou.werewolfplugin.commands.Command;
+import fr.ph1lou.werewolfplugin.commands.admin.ingame.CommandFixLake;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.MapManager;
+import fr.ph1lou.werewolfplugin.game.SeedBank;
 import fr.ph1lou.werewolfplugin.statistiks.StatisticsEvents;
 import org.apache.commons.lang.NotImplementedException;
 import org.bukkit.Bukkit;
@@ -74,8 +76,9 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
             this.registerManager = new Register(this); //to do before all things who need register
             this.statisticsEvents = new StatisticsEvents(this);
             BukkitUtils.registerListener(this.statisticsEvents);
-            Objects.requireNonNull(getCommand("a")).setExecutor(new Admin(this));
-            Objects.requireNonNull(getCommand("ww")).setExecutor(new Command(this));
+            Objects.requireNonNull(getCommand("h")).setExecutor(new Admin(this));
+            Objects.requireNonNull(getCommand("lg")).setExecutor(new Command(this));
+            SeedBank.preload();
             GameManager.createGame(this, wereWolfAPI -> this.currentGame = wereWolfAPI);
             MapManager mapManager = (MapManager) currentGame.getMapManager();
             mapManager.init(); //first game only
@@ -90,6 +93,7 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
 
     @Override
     public void onDisable() {
+        CommandFixLake.stopActiveTask();
         Bukkit.getPluginManager().callEvent(new StopEvent(this.currentGame));
     }
 

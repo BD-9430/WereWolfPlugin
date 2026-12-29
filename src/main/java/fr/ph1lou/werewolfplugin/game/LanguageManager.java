@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.game.ILanguageManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.utils.TextFormatter;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 
@@ -61,7 +62,7 @@ public class LanguageManager implements ILanguageManager {
                                 for (Formatter formatter : formatters) {
                                     message = formatter.handle(game, message);
                                 }
-                                return message;
+                                return TextFormatter.format(message);
                             })
                             .collect(Collectors.toList());
                 } else {
@@ -90,7 +91,7 @@ public class LanguageManager implements ILanguageManager {
                     for (Formatter formatter : formatters) {
                         message = formatter.handle(game, message);
                     }
-                    return message;
+                    return TextFormatter.format(message);
                 } else {
                     return String.format("Message %s is not a string", key);
                 }

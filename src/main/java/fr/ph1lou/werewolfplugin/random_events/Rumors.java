@@ -54,7 +54,7 @@ public class Rumors extends ListenerWerewolf {
                 TextComponent textComponent = VersionUtils.getVersionUtils().createClickableText(
                         game.translate(
                                 "werewolf.random_events.rumors.message"),
-                        String.format("/ww %s ",
+                        String.format("/lg %s ",
                                 game.translate("werewolf.random_events.rumors.command")),
                         ClickEvent.Action.SUGGEST_COMMAND);
 

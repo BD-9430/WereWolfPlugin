@@ -52,6 +52,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class PlayerWW implements IPlayerWW {
 
+    private static final int PERMANENT_DURATION_THRESHOLD = 1_000_000_000;
+
     private final List<ILover> lovers = new ArrayList<>();
     private final Map<PotionModifier, Integer> potionModifiers = new HashMap<>();
 
@@ -305,14 +307,21 @@ public class PlayerWW implements IPlayerWW {
                             this.potionModifiers.keySet().stream()
                                     .filter(potionModifier2 -> potionModifier2.getPotionEffectType().equals(potionModifier1.getPotionEffectType()))
                                     .filter(potionModifier2 -> potionModifier2.getAmplifier() == maxAmplifier)
-                                    .max(Comparator.comparing(potionModifier2 -> 20 * (potionModifier2.getTimer() - game.getTimer()) + potionModifier2.getDuration()))
-                                    .ifPresent(potionModifier2 -> player.addPotionEffect(
-                                            new PotionEffect(
-                                                    potionModifier2.getPotionEffectType().getPotionEffectType(),
-                                                    20 * (potionModifier2.getTimer() - game.getTimer()) + potionModifier2.getDuration(),
-                                                    potionModifier2.getAmplifier(),
-                                                    false,
-                                                    false)));
+                                    .max(Comparator.comparingLong(this::remainingDurationTicks))
+                                    .ifPresent(potionModifier2 -> {
+                                        int duration = potionModifier2.getDuration();
+                                        if (duration < PERMANENT_DURATION_THRESHOLD) {
+                                            duration += 20 * (potionModifier2.getTimer() - game.getTimer());
+                                        }
+                                        VersionUtils.getVersionUtils().addPotionEffect(
+                                                player,
+                                                potionModifier2.getPotionEffectType().getPotionEffectType(),
+                                                duration,
+                                                potionModifier2.getAmplifier(),
+                                                false,
+                                                false,
+                                                false);
+                                    });
                         }
                     });
 
@@ -325,8 +334,7 @@ public class PlayerWW implements IPlayerWW {
                 .filter(potionModifier1 -> potionModifier1.getPotionEffectType()
                         .equals(potionModifier.getPotionEffectType()))
                 .forEach(potionModifier1 -> {
-                    if ((20 * (potionModifier1.getTimer() - game.getTimer()) +
-                         potionModifier1.getDuration() < potionModifier.getDuration() &&
+                    if ((remainingDurationTicks(potionModifier1) < potionModifier.getDuration() &&
                          potionModifier1.getAmplifier() == potionModifier.getAmplifier()) ||
                         potionModifier1.getAmplifier() < potionModifier.getAmplifier()) {
 
@@ -350,7 +358,7 @@ public class PlayerWW implements IPlayerWW {
             return;
         }
 
-        if (potionModifier.getDuration() < 1000000000) {
+        if (potionModifier.getDuration() < PERMANENT_DURATION_THRESHOLD) {
             potionModifier.setTimer(game.getTimer());
             this.potionModifiers.put(potionModifier, BukkitUtils.scheduleSyncDelayedTask(game, () -> this.addPotionModifier(PotionModifier.remove(potionModifier.getPotionEffectType(),
                     potionModifier.getIdentifier(),
@@ -610,16 +618,17 @@ public class PlayerWW implements IPlayerWW {
                 .filter(PotionModifier::isAdd)
                 .forEach(potionModifier -> {
                     int duration = potionModifier.getDuration();
-                    if (duration < 1000000000) {
+                    if (duration < PERMANENT_DURATION_THRESHOLD) {
                         duration -= (this.game.getTimer() - potionModifier.getTimer()) * 20;
                     }
-                    player.addPotionEffect(
-                            new PotionEffect(
-                                    potionModifier.getPotionEffectType().getPotionEffectType(),
-                                    duration,
-                                    potionModifier.getAmplifier(),
-                                    false,
-                                    false));
+                    VersionUtils.getVersionUtils().addPotionEffect(
+                            player,
+                            potionModifier.getPotionEffectType().getPotionEffectType(),
+                            duration,
+                            potionModifier.getAmplifier(),
+                            false,
+                            false,
+                            false);
                 });
     }
 
@@ -794,6 +803,13 @@ public class PlayerWW implements IPlayerWW {
             return this.getLocation().distance(playerWW.getLocation());
         }
         return Integer.MAX_VALUE;
+    }
+
+    private long remainingDurationTicks(PotionModifier modifier) {
+        if (modifier.getDuration() >= PERMANENT_DURATION_THRESHOLD) {
+            return modifier.getDuration();
+        }
+        return 20L * (modifier.getTimer() - game.getTimer()) + modifier.getDuration();
     }
 
     @Override

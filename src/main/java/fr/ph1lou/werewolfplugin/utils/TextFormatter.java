@@ -40,8 +40,12 @@ public final class TextFormatter {
             return result;
         }
         String miniInput = convertSectionCodesToMiniMessage(result);
-        Component component = MINI_MESSAGE.deserialize(miniInput);
-        return LEGACY_SERIALIZER.serialize(component);
+        try {
+            Component component = MINI_MESSAGE.deserialize(miniInput);
+            return LEGACY_SERIALIZER.serialize(component);
+        } catch (RuntimeException ignored) {
+            return result;
+        }
     }
 
     private static String translateAmpersand(String input) {

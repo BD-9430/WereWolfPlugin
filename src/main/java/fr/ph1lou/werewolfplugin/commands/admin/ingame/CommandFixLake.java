@@ -35,6 +35,13 @@ public class CommandFixLake implements ICommand {
 
     private static BukkitRunnable activeTask;
 
+    public static void stopActiveTask() {
+        if (activeTask != null) {
+            activeTask.cancel();
+            activeTask = null;
+        }
+    }
+
     @Override
     public void execute(WereWolfAPI game, Player player, String[] args) {
         if (args.length == 1 && args[0].equalsIgnoreCase("stop")) {
@@ -42,8 +49,7 @@ public class CommandFixLake implements ICommand {
                 player.sendMessage(game.translate(Prefix.RED, "werewolf.commands.admin.fixlake.not_running"));
                 return;
             }
-            activeTask.cancel();
-            activeTask = null;
+            stopActiveTask();
             player.sendMessage(game.translate(Prefix.YELLOW, "werewolf.commands.admin.fixlake.stopped"));
             return;
         }

@@ -17,6 +17,7 @@ import fr.ph1lou.werewolfapi.lovers.ILoverManager;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
@@ -32,7 +33,6 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.potion.PotionEffect;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -40,6 +40,7 @@ import java.util.stream.Collectors;
 
 public class GameManager implements WereWolfAPI {
 
+    private final UUID gameUUID = UUID.randomUUID();
     private final Main main;
     private final Map<UUID, FastBoard> boards = new HashMap<>();
     private final Map<UUID, IPlayerWW> playersWW = new HashMap<>();
@@ -51,10 +52,9 @@ public class GameManager implements WereWolfAPI {
     private final End end = new End(this);
     private final StuffManager stuff = new StuffManager();
     private final LanguageManager languageManager = new LanguageManager(this);
+    private final Random r = new Random(System.currentTimeMillis());
     private final ListenersManager listenersManager = new ListenersManager(this);
     private final BuildingsManager buildingsManager = new BuildingsManager(this);
-    private final Random r = new Random(System.currentTimeMillis());
-    private final UUID gameUUID = UUID.randomUUID();
     private StateGame state;
     private Day day;
     private boolean debug;
@@ -126,7 +126,14 @@ public class GameManager implements WereWolfAPI {
         this.playersWW.put(uuid, playerWW);
         Bukkit.getPluginManager().callEvent(new FinalJoinEvent(playerWW));
         Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
-        player.addPotionEffect(new PotionEffect(UniversalPotionEffectType.SATURATION.getPotionEffectType(), Integer.MAX_VALUE, 0, false, false));
+        VersionUtils.getVersionUtils().addPotionEffect(
+                player,
+                UniversalPotionEffectType.SATURATION.getPotionEffectType(),
+                Integer.MAX_VALUE,
+                0,
+                false,
+                false,
+                false);
         player.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());
 
         new UpdateChecker(main, 73113).getVersion(version -> {

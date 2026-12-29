@@ -1952,6 +1952,17 @@
         "name": "Manage §bMeetUp",
         "warning": "§cWarning§f, this deletes your current settings"
       },
+      "custom_effects": {
+        "name": "Custom §bEffects",
+        "lore": "Edit percentage effects per player",
+        "strength": "Strength: §b&percent& §7(&level&x)",
+        "resistance": "Resistance: §b&percent& §7(&level&x)",
+        "speed": "Speed: §b&percent& §7(&level&x)",
+        "left": "§aLeft click: +5%",
+        "right": "§cRight click: -5%",
+        "shift": "§eShift + Click: ±1%",
+        "clear": "§cReset &player&"
+      },
       "advanced_tool": {
         "name": "Advanced §bSettings",
         "resistance": "Resistance §b&number&%",

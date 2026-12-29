@@ -24,6 +24,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
@@ -40,7 +41,6 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.potion.PotionEffect;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 
 import java.util.ArrayList;
@@ -304,12 +304,14 @@ public class DeathListener implements Listener {
 
             if (game.isState(StateGame.LOBBY)) {
                 BukkitUtils.scheduleSyncDelayedTask(game, () ->
-                                event.getPlayer().addPotionEffect(new PotionEffect(
+                                VersionUtils.getVersionUtils().addPotionEffect(
+                                        event.getPlayer(),
                                         UniversalPotionEffectType.SATURATION.getPotionEffectType(),
                                         Integer.MAX_VALUE,
                                         0,
                                         false,
-                                        false)),
+                                        false,
+                                        false),
                         20L);
             } else if (game.isState(StateGame.START) ||
                     game.isState(StateGame.TRANSPORTATION) ||

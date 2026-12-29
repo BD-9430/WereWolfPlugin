@@ -2003,6 +2003,17 @@
         "name": "Gestione §bMeetUp",
         "warning": "§cAttenzione§f, questo cancella le vostre configurazioni attuali"
       },
+      "custom_effects": {
+        "name": "Effetti §bPersonalizzati",
+        "lore": "Modifica gli effetti in % per giocatore",
+        "strength": "Forza: §b&percent& §7(&level&x)",
+        "resistance": "Resistenza: §b&percent& §7(&level&x)",
+        "speed": "Velocità: §b&percent& §7(&level&x)",
+        "left": "§aClic sinistro: +5%",
+        "right": "§cClic destro: -5%",
+        "shift": "§eShift + Clic: ±1%",
+        "clear": "§cReimposta &player&"
+      },
       "advanced_tool": {
         "name": "Configurazioni §bAvanzate",
         "resistance": "Resistenza §b&number&%",

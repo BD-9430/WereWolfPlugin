@@ -10,6 +10,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 
@@ -139,6 +140,10 @@ public class CustomEffectListener implements Listener {
         if (Math.abs(resistancePercent) < 1e-6) {
             return;
         }
+        DamageCause cause = event.getCause();
+        if (cause == DamageCause.VOID || cause == DamageCause.SUICIDE || cause == DamageCause.KILL) {
+            return;
+        }
         if (resistancePercent >= 100.0) {
             event.setCancelled(true);
             return;
@@ -184,6 +189,8 @@ public class CustomEffectListener implements Listener {
         }
         expiryTasks.clear();
         effects.clear();
-        INSTANCES.remove(game.getGameUUID());
+        if (game.getGameUUID() != null) {
+            INSTANCES.remove(game.getGameUUID());
+        }
     }
 }

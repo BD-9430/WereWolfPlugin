@@ -2,14 +2,10 @@ package fr.ph1lou.werewolfplugin;
 
 import com.pieterdebot.biomemapping.Biome;
 import com.pieterdebot.biomemapping.BiomeMappingAPI;
-import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import org.bukkit.Bukkit;
 
 public class Replacer {
     public static void replaceBiomes() {
-        if (BukkitUtils.loadServerVersion() >= 21) {
-            return;
-        }
         BiomeMappingAPI biome;
         try {
             biome = new BiomeMappingAPI();

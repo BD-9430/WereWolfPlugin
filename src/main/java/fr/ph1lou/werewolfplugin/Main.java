@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.commands.Admin;
 import fr.ph1lou.werewolfplugin.commands.Command;
+import fr.ph1lou.werewolfplugin.commands.admin.ingame.CommandFixLake;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.MapManager;
 import fr.ph1lou.werewolfplugin.statistiks.StatisticsEvents;
@@ -90,6 +91,7 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
 
     @Override
     public void onDisable() {
+        CommandFixLake.stopActiveTask();
         Bukkit.getPluginManager().callEvent(new StopEvent(this.currentGame));
     }
 

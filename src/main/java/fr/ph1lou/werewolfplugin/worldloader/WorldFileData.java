@@ -84,26 +84,7 @@ public class WorldFileData {
         String preferredDim = environment == World.Environment.NETHER ? "the_nether"
                 : environment == World.Environment.THE_END ? "the_end" : "overworld";
         File preferred = new File(new File(new File(dimensionsRoot, "minecraft"), preferredDim), "region");
-        if (preferred.isDirectory()) {
-            return preferred;
-        }
-        File[] namespaces = dimensionsRoot.listFiles(File::isDirectory);
-        if (namespaces == null) {
-            return null;
-        }
-        for (File namespace : namespaces) {
-            File[] dims = namespace.listFiles(File::isDirectory);
-            if (dims == null) {
-                continue;
-            }
-            for (File dim : dims) {
-                File possible = new File(dim, "region");
-                if (possible.isDirectory()) {
-                    return possible;
-                }
-            }
-        }
-        return null;
+        return preferred.isDirectory() ? preferred : null;
     }
 
     // return a region file by index

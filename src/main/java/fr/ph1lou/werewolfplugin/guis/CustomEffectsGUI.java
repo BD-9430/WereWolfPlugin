@@ -75,16 +75,19 @@ public class CustomEffectsGUI implements InventoryProvider {
                 VersionUtils.getVersionUtils().setSkullOwner(meta, target, target.getName());
                 skull.setItemMeta(meta);
             }
+            double strength = listener.getEffectPercent(targetUuid, CustomEffectType.STRENGTH);
+            double resistance = listener.getEffectPercent(targetUuid, CustomEffectType.RESISTANCE);
+            double speed = listener.getEffectPercent(targetUuid, CustomEffectType.SPEED);
             List<String> lore = Arrays.asList(
                     game.translate("werewolf.menus.custom_effects.strength",
-                            Formatter.format("&percent&", FORMAT.format(listener.getEffectPercent(targetUuid, CustomEffectType.STRENGTH)) + "%"),
-                            Formatter.format("&level&", FORMAT.format(toLevel(game, CustomEffectType.STRENGTH, listener.getEffectPercent(targetUuid, CustomEffectType.STRENGTH))))),
+                            Formatter.format("&percent&", FORMAT.format(strength) + "%"),
+                            Formatter.format("&level&", FORMAT.format(toLevel(game, CustomEffectType.STRENGTH, strength)))),
                     game.translate("werewolf.menus.custom_effects.resistance",
-                            Formatter.format("&percent&", FORMAT.format(listener.getEffectPercent(targetUuid, CustomEffectType.RESISTANCE)) + "%"),
-                            Formatter.format("&level&", FORMAT.format(toLevel(game, CustomEffectType.RESISTANCE, listener.getEffectPercent(targetUuid, CustomEffectType.RESISTANCE))))),
+                            Formatter.format("&percent&", FORMAT.format(resistance) + "%"),
+                            Formatter.format("&level&", FORMAT.format(toLevel(game, CustomEffectType.RESISTANCE, resistance)))),
                     game.translate("werewolf.menus.custom_effects.speed",
-                            Formatter.format("&percent&", FORMAT.format(listener.getEffectPercent(targetUuid, CustomEffectType.SPEED)) + "%"),
-                            Formatter.format("&level&", FORMAT.format(toLevel(game, CustomEffectType.SPEED, listener.getEffectPercent(targetUuid, CustomEffectType.SPEED)))))
+                            Formatter.format("&percent&", FORMAT.format(speed) + "%"),
+                            Formatter.format("&level&", FORMAT.format(toLevel(game, CustomEffectType.SPEED, speed))))
             );
             items[i] = ClickableItem.of(
                     new ItemBuilder(skull)
@@ -215,7 +218,7 @@ public class CustomEffectsGUI implements InventoryProvider {
                         } else if (type == CustomEffectType.SPEED) {
                             next = Math.max(-90.0, Math.min(400.0, next));
                         } else {
-                            next = Math.max(0.0, next);
+                            next = Math.max(0.0, Math.min(400.0, next));
                         }
                         listener.setEffect(targetUuid, type, next, 0);
                         setEffectSlot(contents, game, listener, col, material, type, key, lore);
